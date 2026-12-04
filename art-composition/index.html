@@ -91,10 +91,52 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .fb{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .rs{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:#2338d6;color:#fff}
 .pt{fill:var(--t1)}.pl{fill:var(--t2)}.pr{fill:var(--t3)}.gl{stroke:var(--gl);stroke-width:1;fill:none}
+.works{background:#161b38;color:#eef0ff}
+.works .lead{color:#b9c0e6}
+.ws{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scroll-snap-type:x proximity}
+.wb{flex:none;width:190px;min-height:64px;text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #343c70;background:#1e2448;color:#eef0ff;scroll-snap-align:start}
+.wb b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.wb small{color:#aab2dc;font-size:13px}
+.wb:hover{border-color:#8a96e0}
+.wb[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14172b}
+.wb[aria-pressed=true] small{color:#3b3f55}
+.gal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.frame{background:#0e1128;border-radius:18px;padding:clamp(14px,3vw,34px);display:grid;place-items:center}
+.frame svg{display:block;height:auto;border:clamp(6px,1.2vw,12px) solid #8a6a3a;outline:2px solid #5a4322;box-shadow:0 10px 30px rgba(0,0,0,.45);background:#8a6a3a}
+.frame p{margin:12px 0 0;font-size:13px;color:#9aa2cc;text-align:center}
+.ov{animation:fi .6s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.ov path,.ov circle,.ov rect,.ov line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ov .u *{stroke:#fff;stroke-width:4.5}
+.ov .v *{stroke:#ff2d6f;stroke-width:2;stroke-dasharray:5 3}
+.ov text{font:600 10px Anuphan,sans-serif;stroke-dasharray:none!important}
+.ov .u text{fill:#fff;stroke:#fff;stroke-width:4px}
+.ov .v text{fill:#c4004a;stroke:none}
+.wi{display:flex;flex-direction:column;gap:12px}
+.wi h3{font-size:clamp(24px,2.6vw,32px)}
+.wi .o{color:#b9c0e6;font-style:italic;margin:0}
+.wi .m{color:#9aa2cc;font-size:14px;margin:0}
+.wi p{margin:0}
+.works .mb{border-color:#3a4378;color:#eef0ff}
+.works .mb:hover{border-color:#fff}
+.works .mb[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.wt{background:#1e2448;border-left:4px solid var(--red);border-radius:12px;padding:12px 14px}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:#b9c0e6}
+.tg{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-size:14px}
+.works .tg{color:var(--sun)}
+.wact{display:flex;flex-wrap:wrap;gap:8px}
+.wact a,.wact button{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:12px;border:1.5px solid #3a4378;background:transparent;color:#eef0ff;text-decoration:none}
+.wact a:hover,.wact button:hover{border-color:#fff}
+.see{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
+.see .tg{color:#2338d6}
+:root[data-theme=dark] .see .tg{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .see .tg{color:var(--sun)}}
+@media(prefers-reduced-motion:reduce){.ov{animation:none}}
 footer{background:var(--band);color:#dfe4ff;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 footer a{color:#fff}
 @media(max-width:1100px){.studio{grid-template-columns:minmax(0,1fr) 320px}.ls{grid-column:1/-1;flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.lb{flex:none;scroll-snap-align:start}.lb small{display:none}.gh{flex:none;align-self:center;margin:0 4px 0 8px}.gh:first-child{margin-left:0}}
+@media(max-width:860px){.gal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.studio{grid-template-columns:minmax(0,1fr)}.stagebox{min-height:360px}.q{grid-template-columns:minmax(0,1fr)}.q svg{max-width:260px}}
 @media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,7 +146,7 @@ footer a{color:#fff}
  <div class="wrap">
   <nav class="nav">
    <a class="brand" href="#studio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9.5 15 17 2 9.5Z" fill="#ffc531"/><path d="M2 9.5 15 17v12L2 21.5Z" fill="#fff"/><path d="M28 9.5 15 17v12l13-7.5Z" fill="#ff4a3d"/></svg>ห้องเรียนองค์ประกอบศิลป์</a>
-   <a class="l" href="#studio">บทเรียน</a><a class="l" href="#map">ภาพรวม</a><a class="l" href="#quiz">แบบทดสอบ</a>
+   <a class="l" href="#studio">บทเรียน</a><a class="l" href="#map">ภาพรวม</a><a class="l" href="#works">ผลงานศิลปิน</a><a class="l" href="#quiz">แบบทดสอบ</a>
   </nav>
   <div class="intro">
    <h1>องค์ประกอบศิลป์ ด้วยโมเดลไอโซเมตริก</h1>
@@ -124,6 +166,7 @@ footer a{color:#fff}
     <div class="modes" id="modes" role="group" aria-label="รูปแบบตัวอย่าง"></div>
     <p class="note" id="note"></p>
     <ul id="pts"></ul>
+    <div class="see" id="seeart"></div>
     <div class="pn"><button id="prev">← บทก่อนหน้า</button><button id="next">บทถัดไป →</button></div>
    </article>
   </div>
@@ -135,6 +178,25 @@ footer a{color:#fff}
   <h2>ภาพรวม 14 บทเรียน</h2>
   <p class="lead">ทัศนธาตุคือวัตถุดิบของภาพ ส่วนหลักการจัดองค์ประกอบคือวิธีนำวัตถุดิบเหล่านั้นมาจัดวาง แตะการ์ดเพื่อเปิดบทเรียนบนแท่นด้านบน</p>
   <div id="cards"></div>
+ </div>
+</section>
+
+<section class="band works" id="works">
+ <div class="wrap">
+  <h2 style="font-size:clamp(28px,3.4vw,40px);margin-bottom:6px">องค์ประกอบในผลงานศิลปิน</h2>
+  <p class="lead" style="margin:0 0 20px;max-width:720px">ดูว่าศิลปินชื่อดังใช้ทัศนธาตุและหลักการจากบทเรียนอย่างไร เลือกผลงาน แล้วกดหัวข้อวิเคราะห์เพื่อดูเส้นอธิบายบนภาพ</p>
+  <div class="ws" id="ws"></div>
+  <div class="gal">
+   <figure class="frame" style="margin:0"><svg id="artsvg" role="img" preserveAspectRatio="xMidYMid meet"></svg><p>ภาพวาดลายเส้นอย่างง่ายเพื่อศึกษาองค์ประกอบ ไม่ใช่ภาพต้นฉบับ ดูภาพจริงได้ที่ลิงก์ข้างผลงาน</p></figure>
+   <div class="wi">
+    <h3 id="wn"></h3><p class="o" id="wo"></p><p class="m" id="wa"></p>
+    <p id="wsum"></p>
+    <div class="modes" id="wls" role="group" aria-label="หัวข้อวิเคราะห์"></div>
+    <p class="wt" id="wtxt"></p>
+    <div class="tgs">บทเรียนที่เกี่ยวข้อง <span id="wtags" style="display:contents"></span></div>
+    <div class="wact"><button id="ovt"></button><a id="wurl" href="#" target="_blank" rel="noopener">ดูภาพต้นฉบับ ↗</a></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -354,6 +416,7 @@ function show(){const L=LS[cur];
  $('ttl').innerHTML=L.n+'<span>'+L.en+'</span>';$('def').textContent=L.d;
  $('modes').innerHTML=L.m.map((m,i)=>`<button class="mb" data-m="${i}" aria-pressed="${i==mode}">${m[0]}</button>`).join('');
  $('note').textContent=L.m[mode][1];$('pts').innerHTML=L.p.map(x=>'<li>'+x+'</li>').join('');
+ if(typeof WK!='undefined'){const ws=WK.map((w,i)=>[w,i]).filter(([w])=>w.tags.includes(L.id));$('seeart').innerHTML=ws.length?'ดูในผลงานจริง '+ws.map(([w,i])=>`<button class="tg" data-w="${i}">${w.n}</button>`).join(''):''}
  $('capL').textContent=L.n;$('capM').textContent=L.m[mode][0];
  $('prev').disabled=cur==0;$('next').disabled=cur==LS.length-1}
 function pick(i,scroll){if(i<0||i>=LS.length)return;if(i!=cur){snapNow();cur=i;mode=0}show();
@@ -369,6 +432,159 @@ $('play').onclick=()=>{playing=!playing;setPlay()};
 const thumb=(L,m)=>`<svg viewBox="0 0 320 230" aria-hidden="true">${render(pre(L,L.b(m,1.3)),320,230,1.14)}</svg>`;
 $('cards').innerHTML=[0,1].map(g=>`<h3 class="gt">${GN[g]}</h3><div class="cards">`+LS.map((L,i)=>L.g!=g?'':`<button class="card" data-i="${i}">${thumb(L,L.th)}<div><b>${L.n}</b><i>${L.en}</i><p>${L.d.split(' ')[0]}</p></div></button>`).join('')+'</div>').join('');
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pick(+b.dataset.i,true)});
+
+/* artworks */
+const dots=(seed,n,x0,y0,w,h,cols,r)=>{const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(x0+R()*w).toFixed(1)}" cy="${(y0+R()*h).toFixed(1)}" r="${r}" fill="${cols[Math.floor(R()*cols.length)]}"/>`;return s};
+const T=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const fig=(x,y,s,c,hat)=>`<path d="M${x-4*s},${y} Q${x-6*s},${y-14*s} ${x-2.5*s},${y-22*s} L${x+2.5*s},${y-22*s} Q${x+6*s},${y-14*s} ${x+4*s},${y}Z" fill="${c}"/><circle cx="${x}" cy="${y-25*s}" r="${3.2*s}" fill="${c}"/>`+(hat?`<rect x="${x-2.2*s}" y="${y-33*s}" width="${4.4*s}" height="${5*s}" fill="${c}"/>`:'');
+const WK=[
+{id:'wave',n:'คลื่นใหญ่นอกชายฝั่งคานางาวะ',o:'The Great Wave off Kanagawa',a:'คัตสึชิกะ โฮกุไซ',y:'ราว ค.ศ. 1831',md:'ภาพพิมพ์แกะไม้ ญี่ปุ่น',vb:[300,200],tags:['line','rhythm','balance','proportion'],
+ url:'https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa',
+ s:'ภาพในชุด 36 ทัศนียภาพของภูเขาฟูจิ คลื่นยักษ์กำลังจะม้วนตัวลงบนเรือสามลำ ขณะที่ภูเขาฟูจิดูเล็กนิดเดียวอยู่ไกลออกไป',
+ art:`<rect width="300" height="200" fill="#ecdfc2"/><path d="M0,140 C40,130 80,150 120,140 S220,150 300,138 V200 H0Z" fill="#7d9bbd"/>
+ <path d="M196,150 L216,122 L236,150Z" fill="#41608f"/><path d="M209,132 L216,122 L223,132 L219,129 L216,133 L212,129Z" fill="#fff"/>
+ <path d="M0,200 V120 C18,62 78,18 150,26 C192,30 208,60 192,84 C186,64 166,56 152,70 C138,86 124,120 118,200Z" fill="#1f3a68"/>
+ <path d="M150,26 C192,30 208,60 192,84 C186,64 166,56 152,70" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/>
+ <path d="M30,110 C50,70 90,48 130,50" fill="none" stroke="#7fa3d6" stroke-width="3"/><path d="M20,140 C40,100 70,82 104,80" fill="none" stroke="#7fa3d6" stroke-width="3"/>
+ <path d="M118,200 C150,152 196,146 232,164 C252,174 272,200 300,200Z" fill="#2c4d82"/><path d="M150,176 C172,158 200,156 222,166" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/>
+ <path d="M44,150 Q90,132 128,150 Q90,158 44,150Z" fill="#d9c79a"/><path d="M160,178 Q195,166 230,180 Q195,186 160,178Z" fill="#d9c79a"/>`,
+ L:[['เส้นโค้งและจังหวะ','เส้นโค้งใหญ่ของคลื่นพาสายตาจากมุมล่างซ้ายขึ้นไปถึงยอดคลื่น แล้วม้วนลงทางขวา ฟองคลื่นที่เป็นปลายแหลมซ้ำ ๆ และคลื่นลูกเล็กด้านหน้าซ้ำรูปเดียวกันในขนาดเล็กลง เกิดจังหวะที่ทำให้ภาพดูเคลื่อนไหว',
+   `<path d="M6,190 C20,70 80,22 150,28 C192,32 206,60 192,82"/><path d="M128,196 C158,156 198,150 232,166"/>${T(70,60,'เส้นโค้งหลัก')}`],
+  ['สมดุลอสมมาตร','คลื่นยักษ์ทางซ้ายมีน้ำหนักทางสายตามาก ฝั่งขวามีที่ว่างกว้างกับภูเขาฟูจิลูกเล็ก ภาพจึงไม่สมมาตร แต่ยังรู้สึกถ่วงกันได้เพราะที่ว่างและฟูจิทำหน้าที่ถ่วงฝั่งขวา',
+   `<circle cx="80" cy="110" r="62"/><circle cx="216" cy="138" r="22"/><path d="M140,196 L150,180 L160,196Z"/><path d="M40,180 H260"/>${T(80,186,'หนัก')}${T(250,118,'เบา แต่ไกล')}`],
+  ['สัดส่วนและจุดเด่น','ศิลปินจงใจให้คลื่นใหญ่กว่าภูเขา สัดส่วนที่ต่างกันมากนี้ทำให้คลื่นดูยิ่งใหญ่น่ากลัว ปลายคลื่นที่ม้วนลงยังทำหน้าที่เป็นกรอบล้อมภูเขาฟูจิ พาสายตาไปหาจุดที่ชื่อชุดภาพต้องการให้เห็น',
+   `<path d="M190,80 C200,100 208,112 214,120"/><circle cx="216" cy="138" r="18"/>${T(244,104,'ฟูจิ')}${T(120,16,'คลื่นใหญ่เกินจริง')}`]]},
+{id:'supper',n:'พระกระยาหารมื้อสุดท้าย',o:'The Last Supper',a:'เลโอนาร์โด ดา วินชี',y:'ค.ศ. 1495–1498',md:'จิตรกรรมฝาผนัง มิลาน อิตาลี',vb:[300,160],tags:['emphasis','balance','space','rhythm'],
+ url:'https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)',
+ s:'ภาพช่วงเวลาที่พระเยซูบอกสาวกว่าหนึ่งในพวกเขาจะทรยศ สาวกทั้งสิบสองตกใจและหันไปถามกัน ทั้งห้องจัดวางให้ทุกอย่างพุ่งเข้าหาตรงกลาง',
+ art:`<rect width="300" height="160" fill="#cdbb95"/><path d="M0,0 H300 L210,30 H90Z" fill="#a8946c"/><path d="M0,0 L90,30 V95 L0,120Z" fill="#b9a57c"/><path d="M300,0 L210,30 V95 L300,120Z" fill="#b9a57c"/>
+ <rect x="90" y="30" width="120" height="65" fill="#d8c9a2"/><rect x="132" y="42" width="36" height="38" fill="#e9eef0"/><rect x="100" y="46" width="22" height="30" fill="#dfe6e8"/><rect x="178" y="46" width="22" height="30" fill="#dfe6e8"/>
+ ${[10,30,50,70].map(x=>`<path d="M${x},${12+x*.28} L${x+12},${15+x*.28} V${112-x*.26} L${x},${116-x*.26}Z" fill="#6f5c3e"/><path d="M${290-x},${12+x*.28} L${278-x},${15+x*.28} V${112-x*.26} L${290-x},${116-x*.26}Z" fill="#6f5c3e"/>`).join('')}
+ <path d="M0,120 L90,95 H210 L300,120 V160 H0Z" fill="#8f7a55"/>
+ ${[38,54,70,92,108,124,176,192,208,230,246,262].map((x,i)=>`<path d="M${x-8},112 Q${x-9},${88+i%3*2} ${x},${84+i%3*2} Q${x+9},${88+i%3*2} ${x+8},112Z" fill="${['#7b3b2e','#3f5a7a','#8a6d3b','#5b6b45'][i%4]}"/><circle cx="${x+(i<6?3:-3)}" cy="${78+i%3*2}" r="5.5" fill="#c9a07a"/>`).join('')}
+ <path d="M136,112 L150,72 L164,112Z" fill="#a8322b"/><path d="M150,92 L164,112 H150Z" fill="#2f4f86"/><circle cx="150" cy="66" r="7" fill="#c9a07a"/>
+ <rect x="24" y="108" width="252" height="16" fill="#efe9dc"/><rect x="24" y="124" width="252" height="10" fill="#d7cfbd"/>`,
+ L:[['ทัศนียภาพจุดเดียว','เส้นของเพดาน ผนัง และพรมแขวนทุกเส้นวิ่งไปบรรจบกันที่จุดเดียว คือศีรษะของพระเยซู สายตาผู้ดูจึงถูกพาเข้าหาตัวละครหลักโดยไม่รู้ตัว',
+   `<path d="M0,0 L150,66"/><path d="M300,0 L150,66"/><path d="M0,120 L150,66"/><path d="M300,120 L150,66"/><path d="M10,15 L150,66"/><path d="M290,15 L150,66"/><circle cx="150" cy="66" r="4"/>${T(150,152,'จุดลับตา')}`],
+  ['สมมาตรและจุดเด่น','ภาพแบ่งครึ่งซ้ายขวาเกือบเท่ากัน พระเยซูอยู่กึ่งกลางพอดี ร่างเป็นรูปสามเหลี่ยมที่มั่นคง และหน้าต่างบานกลางที่สว่างอยู่ด้านหลังทำหน้าที่คล้ายรัศมี จุดเด่นจึงชัดที่สุดในภาพ',
+   `<path d="M150,0 V160"/><path d="M132,114 L150,58 L168,114Z"/><rect x="130" y="40" width="40" height="42"/>${T(186,36,'หน้าต่างเป็นกรอบ')}`],
+  ['จังหวะกลุ่มละสาม','สาวกสิบสองคนถูกจัดเป็นสี่กลุ่ม กลุ่มละสามคน ฝั่งละสองกลุ่ม แต่ละกลุ่มมีท่าทางของตัวเอง ภาพจึงมีจังหวะเหมือนคลื่นสี่ลูกที่ไหลเข้าหาตรงกลาง',
+   `${[[30,78],[84,132],[168,216],[222,270]].map(([a,b])=>`<path d="M${a},70 Q${(a+b)/2},56 ${b},70"/>`).join('')}${T(54,52,'3')}${T(108,52,'3')}${T(192,52,'3')}${T(246,52,'3')}`]]},
+{id:'pearl',n:'สาวใส่ต่างหูมุก',o:'Girl with a Pearl Earring',a:'โยฮันเนส เฟอร์เมร์',y:'ราว ค.ศ. 1665',md:'สีน้ำมันบนผ้าใบ เนเธอร์แลนด์',vb:[200,230],tags:['value','color','emphasis','harmony'],
+ url:'https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring',
+ s:'ภาพหญิงสาวหันมองข้ามไหล่บนพื้นหลังมืดสนิท ไม่ใช่ภาพเหมือนของบุคคลจริง แต่เป็นภาพศึกษาใบหน้าแบบที่ชาวดัตช์เรียกว่า โทรนี',
+ art:`<rect width="200" height="230" fill="#15120f"/><path d="M30,230 C40,190 70,170 110,176 C150,182 170,205 176,230Z" fill="#b48a43"/><path d="M78,178 C92,186 110,188 128,182 L124,192 C108,198 92,196 80,190Z" fill="#efe7d6"/>
+ <path d="M84,80 C84,52 104,40 124,44 C150,50 156,84 150,116 C146,146 130,166 112,170 C96,172 84,158 82,136 Z" fill="#e8c7a4"/>
+ <path d="M150,116 C146,146 130,166 112,170 C122,150 132,128 134,100 C138,80 146,72 152,84Z" fill="#b98f6c"/>
+ <path d="M80,96 C70,60 96,32 128,36 C150,40 160,56 156,74 C140,60 112,58 92,74 C88,82 84,90 80,96Z" fill="#2f5aa0"/><path d="M92,74 C110,62 136,62 156,74 L152,82 C134,72 110,72 94,84Z" fill="#5f86c4"/>
+ <path d="M128,36 C140,32 150,44 146,56 C160,70 170,110 160,150 C150,120 144,92 132,64Z" fill="#d6b25a"/>
+ <ellipse cx="118" cy="98" rx="5" ry="4" fill="#3a2a22"/><circle cx="117" cy="97" r="1.4" fill="#fff"/><path d="M114,140 Q122,136 128,140 Q122,146 114,140Z" fill="#b8453f"/>
+ <circle cx="94" cy="146" r="7" fill="#9aa3ad"/><circle cx="92" cy="143" r="2.6" fill="#fff"/>`,
+ L:[['น้ำหนักตัดกัน','แสงส่องมาจากด้านซ้ายบน ทำให้ใบหน้าซีกซ้ายสว่าง ซีกขวาค่อย ๆ มืดลง ส่วนพื้นหลังเกือบดำ น้ำหนักที่ตัดกันมากนี้ทำให้ใบหน้าดูนูนลอยออกมาจากภาพ',
+   `<path d="M10,14 L70,64"/><path d="M60,58 L70,64 L62,70"/>${T(40,12,'ทิศแสง','start')}<path d="M136,96 C140,120 132,148 116,164"/>${T(176,130,'ด้านเงา')}`],
+  ['สีคู่ตรงข้าม','ผ้าโพกศีรษะสีน้ำเงินอัลตรามารีนวางคู่กับผ้าสีเหลืองที่ห้อยลงมาและเสื้อสีเหลืองหม่น น้ำเงินกับเหลืองเกือบอยู่ตรงข้ามกันบนวงล้อสี จึงขับให้กันและกันสดขึ้นโดยใช้สีเพียงไม่กี่สี',
+   `<circle cx="104" cy="58" r="20"/><circle cx="152" cy="98" r="14"/><circle cx="104" cy="206" r="18"/><path d="M122,64 L142,88"/><path d="M110,76 L106,188"/>${T(60,40,'น้ำเงิน')}${T(178,74,'เหลือง')}`],
+  ['จุดเด่นสามจุด','ดวงตา ริมฝีปาก และไข่มุก เป็นจุดที่สว่างหรือสดที่สุด ทั้งสามจุดเรียงกันเป็นสามเหลี่ยม สายตาจึงวนจากตาไปปาก ไปมุก แล้วกลับมาที่ตา ไข่มุกเป็นเพียงจุดเล็ก ๆ แต่โดดเด่นเพราะแสงสะท้อนจุดเดียวบนพื้นมืด',
+   `<path d="M118,98 L121,140 L94,146Z"/><circle cx="118" cy="98" r="9"/><circle cx="94" cy="146" r="11"/>${T(46,160,'ไข่มุก')}`]]},
+{id:'starry',n:'ราตรีประดับดาว',o:'The Starry Night',a:'วินเซนต์ ฟาน ก็อกฮ์',y:'ค.ศ. 1889',md:'สีน้ำมันบนผ้าใบ วาดที่แซ็ง-เรมี ฝรั่งเศส',vb:[300,238],tags:['line','color','texture','value'],
+ url:'https://en.wikipedia.org/wiki/The_Starry_Night',
+ s:'ทิวทัศน์ยามค่ำจากหน้าต่างห้องพักในสถานพยาบาล ฟาน ก็อกฮ์วาดฟ้ากลางคืนที่หมุนวนด้วยฝีแปรงหนา ๆ เหนือหมู่บ้านที่เงียบสงบ',
+ art:`<rect width="300" height="238" fill="#1d3f8f"/>
+ <path d="M40,96 C80,60 130,70 150,90 C170,112 210,112 230,90 C246,72 270,70 290,84" fill="none" stroke="#7fa6e0" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+ <path d="M150,90 C130,110 100,104 104,86 C108,70 132,72 132,86" fill="none" stroke="#b7cdf0" stroke-width="6" stroke-linecap="round"/>
+ <path d="M10,60 C50,40 90,40 120,30" fill="none" stroke="#5f86c9" stroke-width="7" stroke-linecap="round"/><path d="M120,140 C170,128 230,134 290,120" fill="none" stroke="#5f86c9" stroke-width="7" stroke-linecap="round"/>
+ ${[[30,30],[96,34],[176,40],[210,140],[120,160],[70,128],[262,128]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#e9d36b" opacity=".35"/><circle cx="${x}" cy="${y}" r="6" fill="#ffe98a"/>`).join('')}
+ <circle cx="262" cy="36" r="20" fill="#f1c232" opacity=".5"/><path d="M256,24 A14,14 0 1,0 272,46 A11,11 0 1,1 256,24Z" fill="#ffd84d"/>
+ <path d="M0,182 C60,166 120,176 180,168 S270,170 300,160 V238 H0Z" fill="#2a3f6e"/>
+ ${[[110,198],[130,204],[150,196],[170,206],[200,200],[220,206],[240,198]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="10" fill="#4a5d86"/><rect x="${x+4}" y="${y+3}" width="4" height="4" fill="#ffd84d"/>`).join('')}
+ <path d="M186,200 L190,150 L194,200Z" fill="#3c4c75"/>
+ <path d="M30,238 C40,190 34,150 46,110 C50,80 56,40 62,18 C68,50 76,90 78,130 C82,170 80,210 90,238Z" fill="#1b2a1a"/><path d="M50,200 C54,160 52,120 62,60" fill="none" stroke="#33502f" stroke-width="4"/>`,
+ L:[['เส้นโค้งหมุนวน','ท้องฟ้าทั้งผืนเป็นเส้นโค้งที่ไหลวนเหมือนลม ฟาน ก็อกฮ์ใช้ฝีแปรงหนาวางตามทิศของเส้น ทั้งพื้นผิวและเส้นจึงทำให้ฟ้าดูมีพลังและเคลื่อนไหว ตัดกับหมู่บ้านด้านล่างที่นิ่งสงบ',
+   `<path d="M20,80 C70,40 130,60 150,90 C170,120 220,112 240,86 C256,66 280,70 296,84"/><path d="M150,90 C126,114 96,100 104,84 C110,70 132,72 132,86"/>${T(200,30,'ทิศการไหล')}`],
+  ['เส้นตั้งเชื่อมฟ้ากับดิน','ต้นไซเปรสสีเข้มด้านหน้าและยอดโบสถ์เป็นเส้นตั้งเพียงไม่กี่เส้นในภาพ ทั้งสองเชื่อมพื้นดินกับท้องฟ้า และตัดกับเส้นนอนของเนินเขา ต้นไซเปรสยังเป็นรูปทรงที่มืดที่สุด จึงถ่วงฝั่งซ้ายไว้กับดวงจันทร์ฝั่งขวา',
+   `<path d="M60,236 V16"/><path d="M190,206 V146"/><path d="M0,180 C80,164 180,174 300,158"/>${T(96,30,'ไซเปรส','start')}${T(222,140,'ยอดโบสถ์')}`],
+  ['สีคู่ตรงข้ามและน้ำหนัก','ฟ้าสีน้ำเงินเข้มเป็นพื้นหลังที่ทำให้ดาวและดวงจันทร์สีเหลืองดูส่องสว่าง น้ำเงินกับเหลืองเกือบเป็นคู่สีตรงข้าม จุดสีเหลืองกระจายเป็นจังหวะทั่วภาพ พาสายตากระโดดจากดาวดวงหนึ่งไปอีกดวง',
+   `<circle cx="262" cy="36" r="26"/><path d="M30,30 L96,34 L176,40 L262,36"/><path d="M70,128 L120,160 L210,140 L262,128"/>${T(262,78,'จันทร์')}`]]},
+{id:'jatte',n:'บ่ายวันอาทิตย์บนเกาะลากรองด์ฌัต',o:'A Sunday Afternoon on the Island of La Grande Jatte',a:'ฌอร์ฌ เซอรา',y:'ค.ศ. 1884–1886',md:'สีน้ำมันบนผ้าใบ ฝรั่งเศส',vb:[300,200],tags:['point','rhythm','space','color'],
+ url:'https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte',
+ s:'ชาวปารีสพักผ่อนริมแม่น้ำแซนในบ่ายวันหยุด ทั้งภาพระบายด้วยจุดสีเล็ก ๆ วางเคียงกัน เทคนิคนี้เรียกว่า ผสานจุดสี หรือพอยต์ทิลลิซึม',
+ art:`<rect width="300" height="200" fill="#9cc4c9"/>${dots(3,500,0,0,300,62,['#bfdbe0','#8fb9c8','#e4eee0','#7fa6c0'],1.5)}
+ <rect y="58" width="300" height="142" fill="#6f9a3d"/>${dots(9,900,0,58,300,142,['#86b04a','#5d8a32','#a6c45a','#4f7a3a','#c9c46a'],1.4)}
+ <path d="M0,58 C80,74 170,86 300,120 V200 H0Z" fill="#3f6a3a" opacity=".45"/>${dots(15,500,0,90,300,110,['#3e6234','#2f5a46','#5a6f3a'],1.3)}
+ <path d="M228,30 L232,56 L220,56Z" fill="#fff"/>
+ <rect x="16" y="0" width="7" height="140" fill="#3b3020"/><rect x="58" y="0" width="5" height="110" fill="#3b3020"/><path d="M0,0 H120 C100,26 60,30 0,34Z" fill="#2f4a26"/>
+ ${fig(110,104,.9,'#2b2a35')}${fig(126,100,.8,'#b8563a')}${fig(160,92,.6,'#2b2a35',1)}${fig(176,90,.55,'#f2efe4')}${fig(196,86,.45,'#7c3a52')}${fig(214,84,.4,'#2b2a35')}${fig(90,96,.6,'#e46b3a')}${fig(140,84,.4,'#f2efe4')}
+ <path d="M236,190 Q226,140 244,112 L258,112 Q264,130 280,150 Q290,170 278,190Z" fill="#2a2433"/><circle cx="250" cy="102" r="8" fill="#2a2433"/><path d="M238,96 Q250,84 264,96" fill="none" stroke="#2a2433" stroke-width="4"/>
+ ${fig(226,190,2.2,'#1e1c26',1)}<path d="M40,190 Q60,150 90,160 Q100,180 96,190Z" fill="#7a4a2a"/>`,
+ L:[['จุดสีผสมในตา','ศิลปินไม่ผสมสีบนจานสี แต่วางจุดสีบริสุทธิ์เล็ก ๆ เคียงกัน เช่น จุดเหลืองกับจุดน้ำเงิน เมื่อมองจากระยะไกล ตาของเราจะผสมจุดเหล่านั้นเป็นสีเขียวที่สดใสเอง',
+   `<circle cx="150" cy="150" r="26"/><circle cx="80" cy="30" r="20"/>${T(150,190,'จุดสีจำนวนมาก')}`],
+  ['จังหวะเส้นตั้ง','ผู้คนเกือบทุกคนยืนตรงหรือนั่งนิ่งหันข้าง ร่างกายจึงเป็นเส้นตั้งเรียงซ้ำกันทั่วภาพ ร่วมกับลำต้นไม้ เกิดจังหวะที่เป็นระเบียบ ทำให้ภาพบ่ายวันหยุดนี้ดูนิ่ง สงบ เหมือนเวลาหยุดเดิน',
+   `${[19,60,110,126,160,176,196,214,226,250].map(x=>`<path d="M${x},6 V194"/>`).join('')}`],
+  ['ใกล้ กลาง ไกล','คนคู่ทางขวาตัวใหญ่ที่สุดอยู่ระยะใกล้ คนกลางภาพเล็กลง และคนริมน้ำเล็กที่สุด ขนาดที่ลดลงเป็นขั้น ๆ ร่วมกับเงาไม้ที่พาดเฉียงด้านหน้า ทำให้รู้สึกถึงความลึกของพื้นที่',
+   `<path d="M0,120 H300"/><path d="M0,80 H300"/>${T(40,196,'ใกล้','start')}${T(30,116,'กลาง','start')}${T(30,76,'ไกล','start')}<path d="M226,190 L176,90 L140,84"/>`]]},
+{id:'mondrian',n:'องค์ประกอบสีแดง น้ำเงิน และเหลือง',o:'Composition with Red, Blue and Yellow',a:'พีต มอนดรียาน',y:'ค.ศ. 1930',md:'สีน้ำมันบนผ้าใบ ภาพนามธรรม',vb:[200,200],tags:['balance','line','color','shape','harmony'],
+ url:'https://en.wikipedia.org/wiki/Composition_with_Red,_Blue_and_Yellow',
+ s:'มอนดรียานตัดทุกอย่างออกจนเหลือเพียงเส้นตั้ง เส้นนอน แม่สีสามสี และสีขาว เพื่อหาความสมดุลที่บริสุทธิ์ที่สุด',
+ art:`<rect width="200" height="200" fill="#f4f1e8"/><rect x="60" y="0" width="140" height="140" fill="#d7261e"/><rect x="0" y="140" width="60" height="60" fill="#1f3f9c"/><rect x="185" y="172" width="15" height="28" fill="#f2c80f"/>
+ <g fill="#111"><rect x="57" y="0" width="7" height="200"/><rect x="0" y="137" width="200" height="7"/><rect x="0" y="66" width="60" height="7"/><rect x="182" y="140" width="6" height="60"/><rect x="185" y="169" width="15" height="5"/></g>`,
+ L:[['สมดุลอสมมาตร','สี่เหลี่ยมแดงใหญ่ครองมุมขวาบน ถูกถ่วงด้วยสี่เหลี่ยมน้ำเงินเล็กแต่สีเข้มที่มุมซ้ายล่าง และเหลืองชิ้นจิ๋วที่ขวาล่าง น้ำหนักวางเป็นแนวทแยง ภาพจึงสมดุลโดยไม่ต้องเหมือนกันสองข้าง',
+   `<path d="M130,70 L30,170"/><circle cx="130" cy="70" r="40"/><circle cx="30" cy="170" r="22"/><circle cx="192" cy="186" r="12"/>${T(130,74,'หนัก')}${T(30,128,'เข้ม ถ่วง')}`],
+  ['เส้นตั้งและเส้นนอน','เส้นดำหนาแบ่งพื้นที่เป็นช่องที่มีขนาดไม่เท่ากัน เส้นบางเส้นวิ่งสุดขอบภาพ บางเส้นหยุดกลางทาง ความยาวที่ต่างกันทำให้ตารางเรียบง่ายนี้ไม่น่าเบื่อ',
+   `<path d="M60,0 V200"/><path d="M0,140 H200"/><path d="M0,70 H60"/><path d="M185,140 V200"/>${T(130,160,'เส้นนอนยาวสุดขอบ')}`],
+  ['แม่สีและที่ว่าง','ใช้เพียงแม่สีสามสีกับขาวและดำ ช่องสีขาวไม่ใช่พื้นที่ที่ถูกทิ้งไว้ แต่เป็นที่ว่างที่ช่วยให้สีแดงหายใจ และทำให้ภาพทั้งภาพกลมกลืนกัน แม้สีจะตัดกันแรง',
+   `<rect x="6" y="6" width="48" height="56"/><rect x="6" y="78" width="48" height="56"/><rect x="68" y="150" width="110" height="44"/>${T(122,176,'ที่ว่าง')}`]]},
+{id:'kandinsky',n:'องค์ประกอบหมายเลข 8',o:'Composition VIII',a:'วาซีลี คันดินสกี',y:'ค.ศ. 1923',md:'สีน้ำมันบนผ้าใบ ภาพนามธรรม',vb:[300,210],tags:['point','line','shape','rhythm','thirds','unity'],
+ url:'https://en.wikipedia.org/wiki/Composition_VIII',
+ s:'คันดินสกีเชื่อว่ารูปทรงและสีให้ความรู้สึกได้เหมือนเสียงดนตรี ภาพนี้จึงไม่มีเรื่องราว มีแต่วงกลม เส้น และสามเหลี่ยมที่เล่นกันเหมือนวงออร์เคสตรา',
+ art:`<rect width="300" height="210" fill="#efe5cc"/><ellipse cx="200" cy="120" rx="110" ry="70" fill="#cfe0e3" opacity=".7"/>
+ <circle cx="78" cy="56" r="40" fill="#e7b3c7" opacity=".6"/><circle cx="78" cy="56" r="28" fill="#3b2a5c"/><circle cx="78" cy="56" r="28" fill="none" stroke="#111" stroke-width="5"/><circle cx="74" cy="52" r="10" fill="#d23b3b"/>
+ <path d="M120,190 L170,90 L220,190Z" fill="none" stroke="#111" stroke-width="2"/><path d="M150,190 L170,150 L190,190Z" fill="#f0c53a"/><path d="M230,40 L270,110 L210,100Z" fill="#2f5aa0" opacity=".8"/>
+ <path d="M20,180 L280,30" stroke="#111" stroke-width="2"/><path d="M40,30 L250,200" stroke="#111" stroke-width="1.5"/><path d="M100,200 L130,20" stroke="#111" stroke-width="3"/><path d="M180,20 L290,190" stroke="#111" stroke-width="1"/>
+ <path d="M200,170 A40,40 0 0,1 280,170" fill="none" stroke="#111" stroke-width="2"/><path d="M30,120 A30,30 0 0,0 90,120" fill="none" stroke="#c23b3b" stroke-width="3"/>
+ ${[[160,40,9,'#d23b3b'],[250,150,12,'#111'],[40,150,7,'#2f5aa0'],[200,70,6,'#f0c53a'],[120,130,8,'#2f8f5a'],[270,80,5,'#111']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}
+ ${[0,1,2,3].map(i=>[0,1,2].map(j=>(i+j)%2?'':`<rect x="${226+i*8}" y="${180+j*8}" width="8" height="8" fill="#111"/>`).join('')).join('')}`,
+ L:[['จุด เส้น รูปร่าง','ภาพนี้เหมือนตำราทัศนธาตุ มีวงกลมใหญ่เล็กทำหน้าที่เป็นจุด เส้นตรงหนาบางพาดตัดกันหลายทิศ และสามเหลี่ยมแหลม คันดินสกีเขียนหนังสือชื่อ จุดและเส้นสู่ระนาบ อธิบายเรื่องนี้ไว้ด้วย',
+   `<circle cx="78" cy="56" r="46"/>${T(78,116,'วงกลม = จุด')}<path d="M20,180 L280,30"/>${T(250,22,'เส้น')}<path d="M120,190 L170,90 L220,190Z"/>${T(176,206,'สามเหลี่ยม')}`],
+  ['จุดเด่นตามกฎสามส่วน','วงกลมใหญ่สีม่วงดำอยู่ไม่ไกลจากจุดตัดหนึ่งในสามด้านซ้ายบน ไม่ได้อยู่กลางภาพ แต่หนักที่สุดและมีรัศมีสีชมพูล้อม สายตาจึงเริ่มที่วงกลมนี้ก่อน แล้วไหลตามเส้นเฉียงลงไปทางขวา',
+   `<path d="M100,0 V210"/><path d="M200,0 V210"/><path d="M0,70 H300"/><path d="M0,140 H300"/><circle cx="78" cy="56" r="34"/>`],
+  ['จังหวะและเอกภาพ','วงกลมเล็กหลายสีกระจายซ้ำทั่วภาพ ส่วนโค้งครึ่งวงกลมก็ซ้ำกันหลายจุด การซ้ำเหล่านี้เกิดจังหวะเหมือนโน้ตดนตรี และยึดรูปทรงที่หลากหลายให้รวมเป็นภาพเดียวกัน',
+   `<path d="M40,150 L120,130 L160,40 L200,70 L270,80 L250,150"/>${[[160,40],[250,150],[40,150],[200,70],[120,130],[270,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13"/>`).join('')}`]]},
+{id:'thai',n:'จิตรกรรมฝาผนังไทยแบบประเพณี',o:'Thai traditional mural painting',a:'ช่างเขียนไทย ไม่ปรากฏนาม',y:'สมัยอยุธยาถึงรัตนโกสินทร์',md:'สีฝุ่นบนผนังปูนในโบสถ์และวิหาร',vb:[300,200],tags:['line','space','rhythm','unity'],
+ url:'https://th.wikipedia.org/wiki/จิตรกรรมไทย',
+ s:'ภาพเล่าเรื่องชาดกและพุทธประวัติบนผนังวัด ช่างเขียนหลายฉากต่อกันบนผนังเดียว และมองอาคารจากมุมสูงแบบไม่มีจุดลับตา ซึ่งคล้ายกับภาพไอโซเมตริกในบทเรียนนี้',
+ art:`<rect width="300" height="200" fill="#3d2a1c"/>
+ <path d="M0,80 L30,60 L44,78 L70,56 L86,76 L110,52 L128,74 L150,50 L168,72 L190,48 L210,70 L234,46 L254,68 L278,44 L300,62 V0 H0Z" fill="#8c2f22"/>
+ <path d="M0,80 L30,60 L44,78 L70,56 L86,76 L110,52 L128,74 L150,50 L168,72 L190,48 L210,70 L234,46 L254,68 L278,44 L300,62" fill="none" stroke="#f1e3b5" stroke-width="3"/>
+ ${[[30,20],[90,14],[150,18],[220,12]].map(([x,y])=>`<path d="M${x},${y+16} q8,-12 16,0" fill="none" stroke="#e8c45a" stroke-width="2"/>`).join('')}
+ <path d="M150,130 L200,110 L250,130 L200,150Z" fill="#c9952c"/><path d="M150,130 V160 L200,180 V150Z" fill="#e8dcc0"/><path d="M250,130 V160 L200,180 V150Z" fill="#cbbd9a"/><path d="M164,128 L200,92 L236,128 L200,142Z" fill="#a8322b"/><path d="M180,118 L200,100 L220,118Z" fill="#e8c45a"/>
+ <path d="M40,120 L80,104 L120,120 L80,136Z" fill="#c9952c"/><path d="M40,120 V144 L80,160 V136Z" fill="#e8dcc0"/><path d="M120,120 V144 L80,160 V136Z" fill="#cbbd9a"/><path d="M50,118 L80,92 L110,118 L80,130Z" fill="#a8322b"/>
+ <path d="M0,186 L300,186" stroke="#e8c45a" stroke-width="2" stroke-dasharray="4 4"/>
+ ${[[30,180],[126,178],[140,182],[270,176],[262,150],[110,170]].map(([x,y],i)=>`<circle cx="${x}" cy="${y-16}" r="3.5" fill="#e8c9a0"/><path d="M${x-4},${y} L${x},${y-12} L${x+4},${y}Z" fill="${['#e8c45a','#6a8f4e','#e8dcc0'][i%3]}"/>`).join('')}
+ ${[[275,110],[20,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#4f6b3a"/><circle cx="${x-8}" cy="${y+6}" r="8" fill="#6a8f4e"/><rect x="${x-2}" y="${y+10}" width="4" height="16" fill="#2a1a10"/>`).join('')}`,
+ L:[['เส้นสินเทา','เส้นหยักฟันปลาสีอ่อนที่พาดยาวคือเส้นสินเทา ใช้แบ่งฉากของเรื่องราวออกจากกัน ทำงานคล้ายกรอบช่องในหนังสือการ์ตูน แต่ยังทำให้ทั้งผนังต่อเนื่องเป็นภาพเดียว',
+   `<path d="M0,80 L30,60 L44,78 L70,56 L86,76 L110,52 L128,74 L150,50 L168,72 L190,48 L210,70 L234,46 L254,68 L278,44 L300,62"/>${T(150,40,'แบ่งฉาก')}`],
+  ['มุมมองแบบตานกบิน','อาคารถูกวาดเหมือนมองจากที่สูง เส้นด้านข้างขนานกันและไม่วิ่งไปรวมที่จุดลับตา อาคารที่อยู่ไกลจึงไม่เล็กลง วิธีนี้ทำให้เห็นทุกส่วนของเรื่องได้ชัดเท่ากัน คล้ายภาพไอโซเมตริก',
+   `<path d="M150,130 L200,110"/><path d="M200,150 L250,130"/><path d="M40,120 L80,104"/><path d="M80,136 L120,120"/><path d="M150,160 L200,180"/><path d="M40,144 L80,160"/>${T(100,96,'เส้นขนาน ไม่มีจุดลับตา')}`],
+  ['จังหวะของลวดลาย','ลวดลายซ้ำ ทั้งยอดหยักของเส้นสินเทา ลายดอกไม้ร่วงบนพื้นแดง และตัวละครที่เรียงตามแนวนอน ทำให้ผนังกว้างทั้งผนังมีจังหวะต่อเนื่อง และพาสายตาเดินตามเรื่องจากฉากหนึ่งไปอีกฉาก',
+   `${[[30,20],[90,14],[150,18],[220,12]].map(([x,y])=>`<circle cx="${x+8}" cy="${y+12}" r="11"/>`).join('')}<path d="M20,176 H290"/>${T(150,198,'แนวเล่าเรื่อง')}`]]}
+];
+let wk=0,wl=0,ovOn=true;
+$('ws').innerHTML=WK.map((w,i)=>`<button class="wb" data-w="${i}"><b>${w.n}</b><small>${w.a}</small></button>`).join('');
+function showWork(){const w=WK[wk],l=w.L[wl];
+ document.querySelectorAll('.wb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==wk));
+ $('artsvg').setAttribute('viewBox','0 0 '+w.vb.join(' '));$('artsvg').style.aspectRatio=w.vb[0]+'/'+w.vb[1];$('artsvg').style.width='min(100%,'+Math.round(540*w.vb[0]/w.vb[1])+'px)';$('artsvg').setAttribute('aria-label','ภาพศึกษาองค์ประกอบของ '+w.n);
+ $('artsvg').innerHTML=w.art+(ovOn?`<g class="ov" key="${wk}-${wl}"><g class="u">${l[2]}</g><g class="v">${l[2]}</g></g>`:'');
+ $('wn').textContent=w.n;$('wo').textContent=w.o;$('wa').textContent=w.a+' · '+w.y+' · '+w.md;$('wsum').textContent=w.s;
+ $('wls').innerHTML=w.L.map((x,i)=>`<button class="mb" data-l="${i}" aria-pressed="${i==wl}">${x[0]}</button>`).join('');
+ $('wtxt').textContent=l[1];
+ $('wtags').innerHTML=w.tags.map(t=>{const i=LS.findIndex(L=>L.id==t);return`<button class="tg" data-i="${i}">${LS[i].n}</button>`}).join('');
+ $('wurl').href=w.url;$('ovt').textContent=ovOn?'ซ่อนเส้นวิเคราะห์':'แสดงเส้นวิเคราะห์'}
+$('ws').addEventListener('click',e=>{const b=e.target.closest('.wb');if(b){wk=+b.dataset.w;wl=0;showWork()}});
+$('wls').addEventListener('click',e=>{const b=e.target.closest('.mb');if(b){wl=+b.dataset.l;ovOn=true;showWork()}});
+$('wtags').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b)pick(+b.dataset.i,true)});
+$('ovt').onclick=()=>{ovOn=!ovOn;showWork()};
+$('seeart').addEventListener('click',e=>{const b=e.target.closest('.tg');if(b){wk=+b.dataset.w;wl=0;showWork();$('works').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+showWork();show();
 
 /* quiz */
 const QZ=[
