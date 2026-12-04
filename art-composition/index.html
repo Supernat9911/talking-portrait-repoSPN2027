@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียนองค์ประกอบศิลป์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: bright, clear, playful like an art-class model kit
+   IDEA a tabletop of isometric building blocks a teacher rearranges to show each rule
+   PICTURE a large live isometric stage whose blocks morph between examples
+   COLOUR ultramarine band, white ground, sunflower yellow support, vermilion accent
+   TYPE Mitr for headings + Anuphan for reading
+   LAYOUT laptop: lesson list | stage | explanation; 720px: chips over stage + panel; phone: title, chips, stage, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e22);--ink:light-dark(#14172b,#eef0ff);--mut:light-dark(#4a4f6a,#aab0d4);--band:light-dark(#2338d6,#18218a);--panel:light-dark(#ffffff,#12173a);--line:light-dark(#dfe2ee,#2b3266);--stage:light-dark(#f2f4fd,#0f1433);--t1:light-dark(#ffffff,#2b3369);--t2:light-dark(#d9ddee,#1f2654);--t3:light-dark(#c2c8de,#181e45);--gl:light-dark(#e4e7f2,#38407c);--sun:#ffc531;--red:#ff4a3d;--ok:light-dark(#0b8a4a,#4fd88f);--bad:light-dark(#c8261b,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Anuphan,sans-serif;font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Mitr,sans-serif;font-size:18px;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.l{color:#fff;opacity:.85;text-decoration:none;padding:8px 2px}
+.nav a.l:hover{opacity:1;text-decoration:underline}
+.intro{display:flex;flex-wrap:wrap;align-items:end;gap:8px 32px;margin-bottom:22px}
+.intro h1{font-size:clamp(30px,4.2vw,48px);flex:1 1 420px}
+.intro p{margin:0;flex:1 1 300px;max-width:520px;color:#dfe4ff}
+.studio{display:grid;grid-template-columns:214px minmax(0,1fr) 340px;gap:16px;align-items:stretch}
+.ls{display:flex;flex-direction:column;gap:4px}
+.gh{margin:10px 0 2px;font-size:13px;color:#c6cdff}
+.gh:first-child{margin-top:0}
+.lb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:40px;padding:7px 12px;border:0;border-radius:10px;background:transparent;color:#fff;text-align:left}
+.lb span{white-space:nowrap}
+.lb small{font-size:13px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb:hover{background:rgba(255,255,255,.12)}
+.lb[aria-current=true]{background:var(--sun);color:#14172b}
+.stagebox{position:relative;border-radius:18px;background:var(--stage);min-height:clamp(340px,64vh,620px);overflow:hidden}
+.stagebox svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:16px;top:14px;right:16px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.chip{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.chip.m{background:var(--ink);color:var(--bg);border-color:transparent}
+.ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.ib{color:var(--ink);width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+.ib svg{position:static;width:20px;height:20px}
+.info{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.grp{font-size:14px;color:var(--mut)}
+.info h2{font-size:clamp(26px,2.6vw,34px)}
+.info h2 span{display:block;font-family:Anuphan,sans-serif;font-size:16px;color:var(--mut);margin-top:4px;letter-spacing:0}
+.info p{margin:0}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.mb{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent}
+.mb:hover{border-color:var(--ink)}
+.mb[aria-pressed=true]{background:#2338d6;border-color:#2338d6;color:#fff}
+.note{background:var(--stage);border-radius:12px;padding:12px 14px;border-left:4px solid var(--red)}
+.info ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pn{display:flex;gap:8px;margin-top:auto}
+.pn button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent}
+.pn button:hover{border-color:var(--ink)}
+.sec h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:680px}
+.gt{font-family:Mitr,sans-serif;font-size:20px;margin:26px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:0;overflow:hidden}
+.card:hover{border-color:#2338d6}
+.card svg{display:block;width:100%;height:auto;background:var(--stage)}
+.card div{padding:12px 14px 14px}
+.card b{font-family:Mitr,sans-serif;font-weight:500;font-size:18px;display:block}
+.card i{font-style:normal;color:var(--mut);font-size:14px}
+.card p{margin:6px 0 0;font-size:14px;color:var(--mut);line-height:1.5}
+.quizband{background:var(--stage)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.score{font-family:Mitr,sans-serif;font-size:22px;white-space:nowrap}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px}
+.q{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.q svg{width:100%;height:auto;border-radius:10px;background:var(--stage)}
+.q h3{font-size:18px;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ob{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;text-align:left;font-size:15px}
+.ob:hover:not(:disabled){border-color:var(--ink)}
+.ob:disabled{cursor:default}
+.ob.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.ob.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.rs{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:#2338d6;color:#fff}
+.pt{fill:var(--t1)}.pl{fill:var(--t2)}.pr{fill:var(--t3)}.gl{stroke:var(--gl);stroke-width:1;fill:none}
+footer{background:var(--band);color:#dfe4ff;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:1100px){.studio{grid-template-columns:minmax(0,1fr) 320px}.ls{grid-column:1/-1;flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.lb{flex:none;scroll-snap-align:start}.lb small{display:none}.gh{flex:none;align-self:center;margin:0 4px 0 8px}.gh:first-child{margin-left:0}}
+@media(max-width:760px){.studio{grid-template-columns:minmax(0,1fr)}.stagebox{min-height:360px}.q{grid-template-columns:minmax(0,1fr)}.q svg{max-width:260px}}
+@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top band" id="studio">
+ <div class="wrap">
+  <nav class="nav">
+   <a class="brand" href="#studio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9.5 15 17 2 9.5Z" fill="#ffc531"/><path d="M2 9.5 15 17v12L2 21.5Z" fill="#fff"/><path d="M28 9.5 15 17v12l13-7.5Z" fill="#ff4a3d"/></svg>ห้องเรียนองค์ประกอบศิลป์</a>
+   <a class="l" href="#studio">บทเรียน</a><a class="l" href="#map">ภาพรวม</a><a class="l" href="#quiz">แบบทดสอบ</a>
+  </nav>
+  <div class="intro">
+   <h1>องค์ประกอบศิลป์ ด้วยโมเดลไอโซเมตริก</h1>
+   <p>ทัศนธาตุ 7 อย่างและหลักการจัดองค์ประกอบ 7 ข้อ อธิบายด้วยบล็อกที่ขยับได้ เลือกบทเรียนแล้วกดเปลี่ยนรูปแบบ เพื่อดูว่าภาพเปลี่ยนความรู้สึกอย่างไร</p>
+  </div>
+  <div class="studio">
+   <div class="ls" id="ls" role="list"></div>
+   <div class="stagebox">
+    <svg id="stage" role="img" aria-label="แบบจำลองไอโซเมตริกของบทเรียน"></svg>
+    <div class="cap"><span class="chip" id="capL"></span><span class="chip m" id="capM"></span></div>
+    <div class="ctl"><button class="ib" id="play" aria-label="หยุดแอนิเมชัน"></button></div>
+   </div>
+   <article class="info" aria-live="polite">
+    <div class="grp" id="grp"></div>
+    <h2 id="ttl"></h2>
+    <p id="def"></p>
+    <div class="modes" id="modes" role="group" aria-label="รูปแบบตัวอย่าง"></div>
+    <p class="note" id="note"></p>
+    <ul id="pts"></ul>
+    <div class="pn"><button id="prev">← บทก่อนหน้า</button><button id="next">บทถัดไป →</button></div>
+   </article>
+  </div>
+ </div>
+</header>
+
+<section class="band sec" id="map">
+ <div class="wrap">
+  <h2>ภาพรวม 14 บทเรียน</h2>
+  <p class="lead">ทัศนธาตุคือวัตถุดิบของภาพ ส่วนหลักการจัดองค์ประกอบคือวิธีนำวัตถุดิบเหล่านั้นมาจัดวาง แตะการ์ดเพื่อเปิดบทเรียนบนแท่นด้านบน</p>
+  <div id="cards"></div>
+ </div>
+</section>
+
+<section class="band sec quizband" id="quiz">
+ <div class="wrap">
+  <div class="qhead">
+   <div><h2>ทดสอบความเข้าใจ</h2><p class="lead" style="margin:0">ดูภาพแบบจำลองแล้วเลือกคำตอบ แต่ละข้อมีคำอธิบายหลังตอบ</p></div>
+   <div style="display:flex;gap:12px;align-items:center"><span class="score" id="score">0 / 8</span><button class="rs" id="reset">เริ่มใหม่</button></div>
+  </div>
+  <div class="qs" id="qs"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <span>ห้องเรียนองค์ประกอบศิลป์ สื่อการเรียนรู้ทัศนศิลป์ ภาพทุกภาพวาดสดด้วยโค้ดในเบราว์เซอร์</span>
+  <span><a href="#studio">บทเรียน</a> · <a href="#map">ภาพรวม</a> · <a href="#quiz">แบบทดสอบ</a></span>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI,sin=Math.sin,cos=Math.cos;
+const C={red:'#ff4a3d',yel:'#ffc531',blu:'#3550ff',ink:'#2a2f45',gry:'#c3c7d4',wht:'#f6f6f8',grn:'#3cba54',org:'#ff8a1f',tea:'#18a999',sky:'#59b6ff',skin:'#f2b48c',brn:'#8a5a3b'};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toH=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const A=hx(a),B2=hx(b);return toH(A.map((v,i)=>v+(B2[i]-v)*t))};
+const shade=(a,f)=>toH(hx(a).map(v=>v*f));
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const B=(k,x,y,z,w,d,h,c,o=1,g=0)=>({t:'x',k,x,y,z,w,d,h,c,o,g});
+const O=(k,x,y,z,r,c)=>({t:'b',k,x,y,z,r,c,o:1});
+const Ln=(k,x,y,x2,y2,c)=>({t:'l',k,x,y,w:x2,d:y2,c,o:1,g:1});
+
+/* ---------- scene data ---------- */
+const SH=[];{
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++)SH.push({x:.6+i*.5,y:.8+j*.5,c:C.blu,g:0});
+ for(let i=-3;i<3;i++)for(let j=-3;j<3;j++){const cx=5.6+(i+.5)*.5,cy=2.3+(j+.5)*.5;if(Math.hypot(cx-5.6,cy-2.3)<1.5)SH.push({x:cx-.25,y:cy-.25,c:C.red,g:1})}
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(i<=j)SH.push({x:2.2+i*.5,y:4.6+j*.5,c:C.yel,g:2});
+ const slots=[];for(let i=0;i<16;i++)for(let j=0;j<16;j++){const x=i*.5+.25,y=j*.5+.25,d=Math.hypot(x-4,y-4);if(d<3.6)slots.push({x:x-.25,y:y-.25,d})}
+ slots.sort((a,b)=>a.d-b.d);const R=rng(5),ord=SH.map((_,i)=>i).sort(()=>R()-.5);
+ ord.forEach((n,k)=>SH[n].s=slots[k]);
+}
+const W12=['#ffd400','#ffb000','#ff8a00','#ff5a1f','#f0302f','#d81b60','#8e24aa','#5e35b1','#3550ff','#0097d6','#00a86b','#7cc242'];
+const TX=[];{const R=rng(7);for(let i=0;i<36;i++)TX.push({h:.3+R()*1.4,f:.85+R()*.25})}
+const UN=[];{const R=rng(41),P=[C.red,C.yel,C.blu,C.grn,C.org,C.ink,C.sky,'#ff7ab6'];for(let n=0;n<16;n++)UN.push({x:.4+R()*6.2,y:.4+R()*6.2,w:.5+R()*1.1,h:.3+R()*2.7,c:P[Math.floor(R()*8)],v:.6+R()*2.2})}
+const FAM=['#3550ff','#5a73ff','#2337c4','#8a9cff'];
+const person=(o,p,x,y,H)=>{o.push(B(p+'l',x,y,0,.3*H,.2*H,.46*H,C.ink),B(p+'b',x-.04*H,y-.03*H,.46*H,.38*H,.26*H,.34*H,C.yel),B(p+'h',x+.05*H,y+.01*H,.8*H,.2*H,.18*H,.2*H,C.skin))};
+const tree=(o,x,y,t)=>{const s=.06*sin(t*1.5);o.push(B('tt',x-.2,y-.2,0,.4,.4,1.2,C.brn),B('t1',x-.9+s,y-.9,1.2,1.8,1.8,1.1,'#2f9e48'),B('t2',x-.6+s*1.4,y-.6,2.3,1.2,1.2,.9,C.grn),B('t3',x-.3+s*1.8,y-.3,3.2,.6,.6,.6,'#7fd68a'))};
+
+/* ---------- lessons ---------- */
+const LS=[
+{id:'point',g:0,n:'จุด',en:'Point',th:3,
+ d:'ทัศนธาตุที่เล็กที่สุด ไม่มีความกว้างหรือความยาว เป็นจุดเริ่มต้นของเส้นและรูปทั้งหมด',
+ p:['จุดเดียวบนพื้นว่างดึงสายตาได้ทันที','จุดหลายจุดที่อยู่ใกล้กัน สายตาจะลากเชื่อมให้เป็นเส้นหรือรูป','ขนาดและระยะห่างของจุดทำให้ภาพดูหนาแน่นหรือโปร่ง'],
+ m:[['จุดเดียว','จุดเดียวกลางพื้นที่ว่างกลายเป็นศูนย์กลางความสนใจของภาพทันที'],['จุดกระจาย','จุดหลายขนาดกระจัดกระจาย ให้ความรู้สึกอิสระ เคลื่อนไหว ไม่หยุดนิ่ง'],['เรียงเป็นเส้น','เมื่อจุดเรียงต่อกัน สายตาจะเห็นเป็นเส้นโค้งโดยอัตโนมัติ แม้ไม่มีเส้นจริง'],['รวมเป็นรูป','จุดที่ล้อมเป็นวงทำให้เห็นรูปวงกลม ทั้งที่ไม่มีเส้นขอบ']],
+ b(m,t){const o=[];if(m==0){o.push(O('p0',4,4,1.2+.2*sin(t*2),.7,C.red));return o}
+  for(let i=0;i<24;i++){let x,y,z=.3,r=.26,c;
+   if(m==1){const R=rng(i*97+13);R();x=.8+R()*6.4;y=.8+R()*6.4;r=.16+R()*.26;z=r+.3*Math.abs(sin(t*1.6+i));c=[C.red,C.blu,C.yel,C.ink][i%4]}
+   else if(m==2){const u=i/23;x=.8+u*6.4;y=4+1.8*sin(u*PI*2);r=.22;z=r+.35*Math.max(0,sin(t*3-i*.45));c=C.blu}
+   else{const a=i/24*PI*2+t*.4;x=4+2.6*cos(a);y=4+2.6*sin(a);c=i%2?C.yel:C.red}
+   o.push(O('p'+i,x,y,z,r,c))}return o}},
+{id:'line',g:0,n:'เส้น',en:'Line',th:4,
+ d:'จุดที่เคลื่อนที่ต่อเนื่องจนเกิดเป็นทางยาว เส้นแต่ละทิศทางสื่ออารมณ์ต่างกัน',
+ p:['เส้นนำสายตาผู้ดูให้มองไปตามทิศทางของมัน','ทิศทางของเส้นบอกอารมณ์ เช่น มั่นคง สงบ เคลื่อนไหว หรือรุนแรง','ขอบของวัตถุก็ทำหน้าที่เป็นเส้น แม้ไม่มีใครลากเส้นจริง'],
+ m:[['ตั้ง','เส้นตั้งให้ความรู้สึกมั่นคง สูงส่ง แข็งแรง เหมือนเสาหรือลำต้นไม้'],['นอน','เส้นนอนให้ความรู้สึกสงบ ราบเรียบ ผ่อนคลาย เหมือนเส้นขอบฟ้า'],['เฉียง','เส้นเฉียงให้ความรู้สึกเคลื่อนไหว ไม่มั่นคง เหมือนกำลังพุ่งขึ้นหรือล้มลง'],['โค้ง','เส้นโค้งให้ความรู้สึกอ่อนโยน นุ่มนวล ลื่นไหล เหมือนสายน้ำ'],['ซิกแซก','เส้นซิกแซกเปลี่ยนทิศกะทันหัน ให้ความรู้สึกตื่นเต้น รุนแรง เหมือนสายฟ้า']],
+ b(m,t){const o=[],s=.42,col=[C.red,C.blu,C.org,C.tea,C.yel][m];
+  for(let i=0;i<20;i++){const u=i/19;let x=.6+u*6.6,y=3.8,z=0;
+   if(m==0){x=3.8;z=i*.27}if(m==2)z=u*4;if(m==3)y=3.8+2*sin(u*PI*2+t*1.4);if(m==4)z=(3-Math.abs(i%6-3))*.7;
+   o.push(B('l'+i,x,y,z,s,s,s,col))}return o}},
+{id:'shape',g:0,n:'รูปร่างและรูปทรง',en:'Shape & Form',th:1,
+ d:'รูปร่างคือพื้นที่ 2 มิติ มีแค่ความกว้างและความยาว ส่วนรูปทรงมี 3 มิติ คือมีความลึกหรือความหนาเพิ่มเข้ามา',
+ p:['รูปเรขาคณิตมีขอบแน่นอน ให้ความรู้สึกเป็นระเบียบ','รูปอิสระหรือรูปอินทรีย์มาจากธรรมชาติ ให้ความรู้สึกมีชีวิต','แสงเงาทำให้รูปร่างบนกระดาษดูเป็นรูปทรงที่มีปริมาตร'],
+ m:[['รูปร่าง 2 มิติ','สี่เหลี่ยม วงกลม และสามเหลี่ยม มีแค่กว้างกับยาว แบนราบติดพื้น'],['รูปทรง 3 มิติ','เมื่อเพิ่มความสูง สี่เหลี่ยมกลายเป็นลูกบาศก์ วงกลมกลายเป็นทรงกระบอก สามเหลี่ยมกลายเป็นปริซึม'],['รูปอิสระ','ชิ้นส่วนเดิมทั้งหมดจัดใหม่เป็นเนินโค้งแบบธรรมชาติ ไม่มีขอบตรงแน่นอน']],
+ b(m,t){return SH.map((c,i)=>{if(m<2)return B('s'+i,c.x,c.y,0,.5,.5,m?[3,2.4,2][c.g]:.08,c.c);
+  const s=c.s;return B('s'+i,s.x,s.y,0,.5,.5,Math.max(.15,.3+2.6*Math.exp(-s.d*s.d/4.5)+.2*sin(t*1.2+s.x*1.3+s.y)),c.c)})}},
+{id:'value',g:0,n:'น้ำหนักอ่อนแก่',en:'Value',th:1,
+ d:'ระดับความสว่างและความมืดของสีหรือแสงเงา ทำให้ภาพมีมิติ มีระยะ และมีบรรยากาศ',
+ p:['ด้านที่หันเข้าหาแสงจะสว่าง ด้านที่หันหนีจะมืด','น้ำหนักต่างกันมากทำให้ภาพเด่นชัด ต่างกันน้อยทำให้ภาพนุ่มนวล','การฝึกแรเงามักเริ่มจากไล่น้ำหนัก 5 ถึง 7 ระดับ'],
+ m:[['สเกลน้ำหนัก','ไล่ระดับจากขาวสุดไปดำสุด 7 ระดับ เป็นพื้นฐานของการแรเงา'],['แสงและเงา','ดวงไฟหมุนรอบลูกบาศก์ แต่ละด้านสว่างหรือมืดตามทิศของแสง และเงาตกไปฝั่งตรงข้าม'],['ตัดกันสูง','ขาวกับดำวางสลับกัน น้ำหนักตัดกันชัดเจน ภาพดูแรงและสะดุดตา']],
+ b(m,t){const o=[];
+  if(m==0){for(let i=0;i<7;i++){const v=245-i*37;o.push(B('v'+i,.45+i*1.03,3.55,0,.9,.9,2.2,toH([v,v,v])))}}
+  else if(m==1){const a=t*.8,n=Math.hypot(1,.9),Lx=cos(a)/n,Ly=sin(a)/n,Lz=.9/n,f=d=>{const b=.22+.78*Math.max(0,d);return toH([236*b,236*b,240*b])};
+   o.push(B('sh',2.6-1.7*cos(a),2.6-1.7*sin(a),0,2.8,2.8,.01,'#000000',.2,1));
+   const cb=B('v3',2.6,2.6,0,2.8,2.8,2.8,'#d8d8d8');cb.cs=[f(Lz),f(Ly),f(Lx)];o.push(cb,O('sun',4+4.4*cos(a),4+4.4*sin(a),4.6,.42,C.yel))}
+  else for(let i=0;i<4;i++)for(let j=0;j<4;j++){const k=(i+j)%2;o.push(B('v'+(i*4+j),1.3+i*1.35,1.3+j*1.35,0,1.25,1.25,k?1.4:.5,k?'#151515':'#f4f4f4'))}
+  return o}},
+{id:'color',g:0,n:'สี',en:'Colour',th:3,
+ d:'สิ่งที่ตารับรู้จากแสงที่สะท้อนจากวัตถุ วงล้อสี 12 สีช่วยให้เลือกคู่สีและวรรณะสีอย่างมีหลักการ',
+ p:['แม่สีวัตถุธาตุคือ แดง เหลือง และน้ำเงิน','วรรณะร้อนดูอบอุ่น มีพลัง วรรณะเย็นดูสงบ สบายตา ส่วนม่วงและเหลืองอยู่ได้ทั้งสองวรรณะ','สีคู่ตรงข้ามวางคู่กันจะตัดกันรุนแรง ควรใช้ในสัดส่วนไม่เท่ากัน เช่น 80 ต่อ 20'],
+ m:[['วงล้อสี','วงล้อสี 12 สี เรียงจากเหลือง ส้ม แดง ม่วง น้ำเงิน จนถึงเขียว'],['วรรณะร้อน','เหลือง ส้ม แดง และม่วงแดง ให้ความรู้สึกร้อนแรง สดใส ตื่นเต้น'],['วรรณะเย็น','ม่วง น้ำเงิน เขียว และเหลืองเขียว ให้ความรู้สึกสงบ เยือกเย็น'],['คู่สีตรงข้าม','สีที่อยู่ตรงข้ามกันบนวงล้อ เช่น เหลืองกับม่วง ส้มกับน้ำเงิน แดงกับเขียว สลับให้ดูทีละคู่']],
+ b(m,t){const o=[B('cc',3.25,3.25,0,1.5,1.5,.35,C.wht)],act=Math.floor(t/1.6)%6;
+  for(let i=0;i<12;i++){const a=-.75*PI+i/12*PI*2,on=m==0||(m==1&&i<6)||(m==2&&i>=6)||(m==3&&(i==act||i==act+6));
+   o.push(B('c'+i,4+2.9*cos(a)-.45,4+2.9*sin(a)-.45,0,.9,.9,on?(m==3?3.2:1.6+.3*sin(t*2+i*.5)):.3,on?W12[i]:mix(W12[i],'#d4d6de',.75)))}return o}},
+{id:'texture',g:0,n:'พื้นผิว',en:'Texture',th:1,
+ d:'ลักษณะผิวของวัตถุที่รับรู้ได้ด้วยการสัมผัสหรือการมอง เช่น เรียบ หยาบ ขรุขระ เป็นร่อง',
+ p:['ผิวเรียบสะท้อนแสงสม่ำเสมอ ดูสะอาด ทันสมัย','ผิวหยาบเกิดเงาเล็ก ๆ จำนวนมาก ดูเป็นธรรมชาติและหนักแน่น','ในภาพวาดสร้างพื้นผิวได้ด้วยฝีแปรง การแรเงา หรือลวดลายซ้ำ'],
+ m:[['เรียบ','ทุกช่องสูงเท่ากัน แสงตกกระทบเท่ากัน ผิวดูนิ่งและสะอาดตา'],['ขรุขระ','ความสูงต่ำไม่เท่ากันทำให้เกิดเงาเล็กเงาน้อย ผิวดูหยาบเหมือนหิน'],['ร่องลาย','สันและร่องสลับเป็นระเบียบ เหมือนผ้าลูกฟูกหรือเปลือกไม้'],['เป็นคลื่น','ผิวขยับเป็นลอนต่อเนื่อง ให้ความรู้สึกนุ่มนวลเหมือนผิวน้ำ']],
+ b(m,t){const o=[];for(let i=0;i<6;i++)for(let j=0;j<6;j++){const n=i*6+j,X=TX[n];let h=.5,c='#6f86ff';
+  if(m==1){h=X.h;c=shade('#b08d6e',X.f)}if(m==2){h=.4+(j%2)*.55;c=C.yel}if(m==3){h=.8+.35*sin(i*.9+t*1.5)+.35*cos(j*.9+t*1.1);c=C.tea}
+  o.push(B('x'+n,1+i,1+j,0,1,1,h,c))}return o}},
+{id:'space',g:0,n:'ที่ว่าง',en:'Space',th:1,
+ d:'พื้นที่รอบ ๆ และระหว่างวัตถุ แบ่งเป็นที่ว่างบวกซึ่งเป็นตัววัตถุ และที่ว่างลบซึ่งเป็นพื้นที่ว่างรอบวัตถุ',
+ p:['ที่ว่างลบที่จัดดีช่วยให้ภาพหายใจได้ ไม่อึดอัด','การซ้อนกันและสีที่จางลงทำให้รู้สึกถึงระยะใกล้และไกล','วัตถุแน่นเกินไปภาพจะอึดอัด ว่างเกินไปภาพจะโหวง'],
+ m:[['ที่ว่างบวก','ตัวซุ้มประตูสีแดงคือที่ว่างบวก เป็นส่วนที่เรามักมองเห็นก่อน'],['ที่ว่างลบ','ช่องใต้ซุ้มที่เป็นสีฟ้าโปร่งแสงคือที่ว่างลบ มันมีรูปร่างของตัวเอง และให้ลูกบอลผ่านไปได้'],['ใกล้ กลาง ไกล','แถวหน้าสีเข้มชัด แถวหลังสีจางลงเรื่อย ๆ เป็นหลักทัศนียภาพทางอากาศ']],
+ b(m,t){const o=[];
+  if(m<2){const c=m?'#c9ccd8':C.red;o.push(B('g1',2,3.4,0,1,1.2,4,c),B('g2',5,3.4,0,1,1.2,4,c),B('g3',2,3.4,4,4,1.2,.8,c));
+   if(m)o.push(B('neg',3,3.4,0,2,1.2,4,C.sky,.45));o.push(O('ball',4,.5+(t*1.4)%7,.45,.45,C.yel))}
+  else for(let r=0;r<3;r++)for(let i=0;i<4;i++){const c=mix(C.blu,'#eef0ff',[.72,.38,0][r]);o.push(B('d'+r+i,.6+i*1.85+r*.45,1+r*2.4,0,1.2,1.2,[1.6,2.2,2.8][r],c))}
+  return o}},
+{id:'balance',g:1,n:'ความสมดุล',en:'Balance',th:1,
+ d:'ความเท่ากันของน้ำหนักทางสายตาทั้งสองฝั่งของภาพ ทำให้ภาพดูมั่นคง ไม่เอียงไปข้างใดข้างหนึ่ง',
+ p:['วัตถุใหญ่ สีเข้ม หรือสีสด มีน้ำหนักทางสายตามาก','วัตถุเล็กที่อยู่ไกลจุดศูนย์กลางถ่วงวัตถุใหญ่ที่อยู่ใกล้ได้ เหมือนไม้กระดก','สมดุลแบบสมมาตรดูเป็นทางการ แบบอสมมาตรดูมีชีวิตชีวากว่า'],
+ m:[['สมมาตร','สองข้างเหมือนกันทั้งขนาด สี และระยะ ภาพดูสงบและเป็นทางการ'],['อสมมาตร','ก้อนใหญ่อยู่ใกล้จุดหมุน ก้อนเล็กอยู่ไกลออกไป น้ำหนักจึงเท่ากันแม้สองข้างไม่เหมือนกัน'],['ไม่สมดุล','เมื่อก้อนใหญ่ย้ายไปไกลจุดหมุน ไม้กระดกเอียง ภาพดูไม่มั่นคง']],
+ b(m,t){const W=[[{x:1.5,w:1,h:2,c:C.blu},{x:6.5,w:1,h:2,c:C.blu}],[{x:2.5,w:1.4,h:2.2,c:C.blu},{x:7,w:.9,h:2.66,c:C.red}],[{x:6.8,w:1.4,h:2.2,c:C.blu},{x:2.5,w:.9,h:2.66,c:C.red}]][m];
+  const tq=W.reduce((a,q)=>a+q.w*q.w*q.h*(q.x-4),0),s=Math.max(-.32,Math.min(.32,-tq*.03))+.012*sin(t*2.2),zp=x=>1.6+(x-4)*s;
+  const o=[B('pv',3.6,3.6,0,.8,.8,1.5,C.ink)];
+  for(let i=0;i<14;i++){const x0=.5+i*.5;o.push(B('k'+i,x0,3.3,zp(x0+.25),.5,1.4,.3,C.yel))}
+  W.forEach((q,i)=>{const b=B('w'+i,q.x-q.w/2,4-q.w/2,zp(q.x)+.3,q.w,q.w,q.h,q.c);b.lv=3;o.push(b)});return o}},
+{id:'emphasis',g:1,n:'จุดเด่น',en:'Emphasis',th:0,
+ d:'ส่วนที่สำคัญที่สุดของภาพ ดึงสายตาผู้ดูเป็นอันดับแรก ภาพที่ดีควรมีจุดเด่นหลักเพียงจุดเดียว',
+ p:['สร้างจุดเด่นได้ด้วยความแตกต่าง ทั้งสี ขนาด รูปร่าง และตำแหน่ง','องค์ประกอบรองควรช่วยสนับสนุน ไม่แย่งความสำคัญ','จุดเด่นไม่จำเป็นต้องอยู่กึ่งกลางภาพพอดี'],
+ m:[['ด้วยสี','ทุกก้อนเหมือนกัน ยกเว้นสีแดงก้อนเดียว สายตาจึงไปที่ก้อนนั้นทันที'],['ด้วยขนาด','สีเดียวกันทั้งหมด แต่ก้อนที่สูงกว่าโดดเด่นขึ้นมา'],['ด้วยการแยกตัว','ก้อนที่อยู่ห่างจากกลุ่มดึงความสนใจ แม้หน้าตาเหมือนก้อนอื่นทุกอย่าง'],['ด้วยเส้นนำสายตา','ก้อนเล็กเรียงเป็นรัศมีและสูงขึ้นเรื่อย ๆ พาสายตาวิ่งเข้าหาศูนย์กลาง']],
+ b(m,t){const o=[],bob=.18*Math.abs(sin(t*2.4));let n=0;
+  for(let i=0;i<5;i++)for(let j=0;j<5;j++){if(i==3&&j==3)continue;let x=1.1+i*1.3,y=1.1+j*1.3,w=.8,h=.8;
+   if(m==2){x=.7+(n%5)*1;y=.7+Math.floor(n/5)*1}
+   if(m==3){const a=(n%8)*PI/4,st=Math.floor(n/8),r=1.5+st*.95;w=.7;x=4+r*cos(a)-.35;y=4+r*sin(a)-.35;h=1.3-st*.35}
+   o.push(B('e'+n,x,y,0,w,w,h,C.gry));n++}
+  const sp=[[4.9,4.9,.8,.8,C.red],[4.9,4.9,.8,2.6,C.gry],[6.3,6.3,.8,.8,C.gry],[3.6,3.6,.8,1.7,C.red]][m];
+  o.push(B('es',sp[0],sp[1],bob,sp[2],sp[2],sp[3],sp[4]));return o}},
+{id:'rhythm',g:1,n:'จังหวะ',en:'Rhythm',th:2,
+ d:'การซ้ำกันขององค์ประกอบอย่างมีระบบ ทำให้ภาพเกิดความเคลื่อนไหวคล้ายจังหวะดนตรี',
+ p:['การซ้ำทำให้ภาพเป็นระเบียบและจดจำง่าย','การสลับและการค่อย ๆ เปลี่ยนขนาดช่วยไม่ให้น่าเบื่อ','จังหวะพาสายตาเคลื่อนไปตามภาพ'],
+ m:[['ซ้ำ','ทุกแท่งเหมือนกันและเว้นระยะเท่ากัน เกิดจังหวะเรียบง่ายเหมือนเคาะทีละห้อง'],['สลับ','สูงต่ำสลับกันไป เหมือนจังหวะ ตึก ตัก ของกลอง'],['ก้าวหน้า','ค่อย ๆ สูงขึ้นและสีเข้มขึ้นทีละขั้น พาสายตาไปทางเดียว'],['ลื่นไหล','ความสูงเปลี่ยนเป็นลอนคลื่นต่อเนื่อง ดูเคลื่อนไหวนุ่มนวล']],
+ b(m,t){const o=[];for(let i=0;i<8;i++)for(let j=0;j<3;j++){let h=1.6,c=C.blu,z=0;const beat=Math.max(0,1-Math.abs(((t*3)%8)-i))*.4;
+  if(m==0)z=beat;if(m==1){h=i%2?.8:2.4;c=i%2?C.yel:C.blu;z=beat}if(m==2){h=.4+i*.5;c=mix('#a9b6ff','#1b2aa8',i/7)}if(m==3){h=1.5+1.1*sin(t*2.2-i*.7-j*.5);c=mix(C.tea,C.blu,j/2)}
+  o.push(B('r'+i+j,.6+i*.9,2.4+j*1.2,z,.7,.9,h,c))}return o}},
+{id:'proportion',g:1,n:'สัดส่วน',en:'Proportion',th:0,
+ d:'ความสัมพันธ์ของขนาดระหว่างส่วนย่อยกับส่วนรวม หรือระหว่างวัตถุด้วยกัน ทำให้ภาพดูสมจริงหรือสื่อความหมายพิเศษ',
+ p:['สัดส่วนทองคำประมาณ 1 ต่อ 1.618 พบได้ทั้งในธรรมชาติและงานออกแบบ','สัดส่วนที่ตรงกับความจริงทำให้ภาพน่าเชื่อถือ','การจงใจขยายเกินจริงใช้เน้นความสำคัญหรือสร้างอารมณ์ขัน'],
+ m:[['สัดส่วนทองคำ','สี่เหลี่ยมจัตุรัสขนาด 1, 1, 2, 3, 5 ต่อกันตามลำดับฟีโบนัชชี ได้สี่เหลี่ยมผืนผ้า 8 × 5 ซึ่งใกล้กับสัดส่วนทองคำ'],['ตามจริง','คนตัวเล็กกว่าประตูบ้าน ขนาดสัมพันธ์กันอย่างที่ตาเห็นจริง'],['เกินจริง','คนตัวใหญ่กว่าบ้าน สื่อถึงความสำคัญหรือความเป็นยักษ์ ใช้บ่อยในภาพประกอบและโปสเตอร์']],
+ b(m,t){const o=[];
+  if(m==0){[[0,1.5,5,C.blu],[5,1.5,3,C.red],[6,4.5,2,C.yel],[5,4.5,1,C.ink],[5,5.5,1,C.wht]].forEach((q,i)=>o.push(B('f'+i,q[0]+.05,q[1]+.05,0,q[2]-.1,q[2]-.1,q[2]*.45*(.92+.08*sin(t*1.5+i)),q[3])));return o}
+  o.push(B('hb',4.2,2.6,0,2.8,2.6,2.2,C.wht),B('hd',7,3.5,0,.06,.8,1.7,C.ink));
+  [[4,2.4,3.2,3],[4.3,2.7,2.6,2.4],[4.6,3,2,1.8],[4.9,3.3,1.4,1.2]].forEach((r,i)=>o.push(B('hr'+i,r[0],r[1],2.2+i*.35,r[2],r[3],.35,i%2?'#e33a2e':C.red)));
+  person(o,'pp',m==1?2.4:1,m==1?5.4:4.8,m==1?1.5:5.2);return o}},
+{id:'unity',g:1,n:'เอกภาพ',en:'Unity',th:0,
+ d:'ความเป็นหนึ่งเดียวของภาพ ทุกส่วนสัมพันธ์กันและรวมเป็นกลุ่มก้อน ไม่แตกกระจาย',
+ p:['ความใกล้ชิด การซ้ำ และโทนสีเดียวกันช่วยสร้างเอกภาพ','เอกภาพมากเกินไปภาพจะจืด ควรมีความหลากหลายแทรกอยู่','ถ้าตัดชิ้นใดออกแล้วภาพยังสมบูรณ์ ชิ้นนั้นอาจไม่จำเป็น'],
+ m:[['กระจัดกระจาย','ขนาด สี และตำแหน่งไม่สัมพันธ์กัน สายตาไม่รู้จะเริ่มมองที่ไหน'],['มีเอกภาพ','จัดกลุ่มชิดกัน ขนาดเท่ากัน ใช้โทนน้ำเงินเดียวกัน ภาพเป็นหนึ่งเดียว'],['เอกภาพที่หลากหลาย','ยังเกาะกลุ่มและใช้โทนสีเดียวกัน แต่ความสูงต่างกัน ภาพจึงไม่น่าเบื่อ']],
+ b(m,t){return UN.map((u,n)=>{if(m==0)return B('u'+n,u.x,u.y,0,u.w,u.w,u.h,u.c);const i=n%4,j=Math.floor(n/4);
+  return B('u'+n,1.9+i*1.1,1.9+j*1.1,0,.95,.95,m==1?1.2:u.v+.15*sin(t*1.4+n),FAM[(i+j)%4])})}},
+{id:'harmony',g:1,n:'กลมกลืนและขัดแย้ง',en:'Harmony & Contrast',th:1,
+ d:'ความกลมกลืนคือการให้สิ่งที่คล้ายกันอยู่ร่วมกัน ส่วนความขัดแย้งคือการนำสิ่งที่ต่างกันมาวางคู่กันเพื่อสร้างความน่าสนใจ',
+ p:['ความกลมกลืนให้ความสงบ แต่ถ้ามากไปจะจืดชืด','ความขัดแย้งให้พลัง แต่ถ้ามากไปจะวุ่นวาย','งานส่วนใหญ่ใช้ความกลมกลืนเป็นหลัก แล้วใส่ความขัดแย้งเล็กน้อยเป็นจุดเด่น'],
+ m:[['กลมกลืน','ขนาดใกล้เคียงกัน สีข้างเคียงกันบนวงล้อ คือเขียวถึงน้ำเงิน ภาพดูสงบ'],['ขัดแย้ง','ใหญ่กับเล็ก ส้มกับน้ำเงิน สลับกันทั้งภาพ มีพลังแต่วุ่นวาย'],['กลมกลืนแทรกขัดแย้ง','ส่วนใหญ่กลมกลืน มีชิ้นสีส้มชิ้นเดียวที่ต่าง ภาพจึงทั้งสงบและน่าสนใจ']],
+ b(m,t){const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let w=1.4,h=1.3+.25*((i*3+j)%3),c=['#2a9d8f','#2f8fbd','#3a7bd5'][(i+j)%3];
+  if(m==1){const big=(i+j)%2==0;w=big?1.8:.8;h=big?3:.6;c=big?C.org:C.blu}if(m==2&&i==1&&j==1){h=2.6;c=C.org}
+  o.push(B('h'+i+j,1.7+i*2.2-w/2,1.7+j*2.2-w/2,0,w,w,h,c))}return o}},
+{id:'thirds',g:1,n:'กฎสามส่วน',en:'Rule of Thirds',th:1,
+ d:'แบ่งภาพด้วยเส้นสมมติแนวนอน 2 เส้นและแนวตั้ง 2 เส้นเป็น 9 ช่อง แล้ววางสิ่งสำคัญบนเส้นหรือจุดตัด ให้มองพื้นแท่นเหมือนกรอบภาพจากด้านบน',
+ p:['จุดตัดทั้ง 4 จุดเป็นตำแหน่งที่สายตามักหยุดมอง','เส้นขอบฟ้าหรือแนวสำคัญวางบนเส้นหนึ่งในสาม ไม่ใช่กลางภาพ','การวางกลางภาพเหมาะกับงานที่ต้องการความนิ่งและสมมาตร'],
+ m:[['วางกึ่งกลาง','ต้นไม้และลำธารอยู่กลางภาพพอดี ภาพถูกแบ่งครึ่ง ดูนิ่งและคาดเดาได้'],['วางตามกฎสามส่วน','ต้นไม้อยู่บนจุดตัด ลำธารอยู่บนเส้นหนึ่งในสาม ภาพดูมีจังหวะและมีที่ว่างให้หายใจ']],
+ b(m,t){const a=8/3,b2=16/3,o=[B('rv',0,(m?b2:4)-.45,0,8,.9,.03,C.sky,1,1)];
+  [a,b2].forEach((v,i)=>o.push(Ln('lx'+i,v,0,v,8,C.red),Ln('ly'+i,0,v,8,v,C.red)));
+  [[a,a],[a,b2],[b2,a],[b2,b2]].forEach((q,i)=>o.push(B('mk'+i,q[0]-.13,q[1]-.13,0,.26,.26,.04,C.red,1,1)));
+  tree(o,m?b2:4,m?a:4,t);o.push(B('bu',m?a-.4:5.6,m?a+.4:5.2,0,.8,.8,.5,'#2f9e48'));return o}}
+];
+
+/* ---------- renderer ---------- */
+function render(list,W,H,zm=1){
+ const S=Math.min(W/14.6,H/14.4)*zm,cx=W/2,cy=H/2+2.75*S,k=.866*S,q=.5*S;
+ const Pn=(x,y,z)=>[cx+(x-y)*k,cy+(x+y-8)*q-z*S];
+ const P=(x,y,z)=>Pn(x,y,z).map(v=>v.toFixed(1)).join(',');
+ const poly=(pts,f)=>`<polygon points="${pts.join(' ')}" fill="${f}" stroke="${f}" stroke-width=".7" stroke-linejoin="round"/>`;
+ const box=b=>{const{x,y,z,w,d,h,c,o}=b;if(o<.02||w<.01)return'';const cs=b.cs||[mix(c,'#ffffff',.28),c,shade(c,.7)],z2=z+h;let r='';
+  if(h>.005)r+=poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z2),P(x,y+d,z2)],cs[1])+poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z2),P(x+w,y,z2)],cs[2]);
+  r+=poly([P(x,y,z2),P(x+w,y,z2),P(x+w,y+d,z2),P(x,y+d,z2)],cs[0]);return o<1?`<g opacity="${o.toFixed(2)}">${r}</g>`:r};
+ const ball=b=>{if(b.r<.01||b.o<.02)return'';const[X,Y]=Pn(b.x,b.y,b.z),R=b.r*S;
+  return`<g opacity="${b.o.toFixed(2)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${R.toFixed(1)}" fill="${b.c}" stroke="${shade(b.c,.75)}"/><circle cx="${(X-.3*R).toFixed(1)}" cy="${(Y-.35*R).toFixed(1)}" r="${(.36*R).toFixed(1)}" fill="#fff" opacity=".5"/></g>`};
+ let s=`<polygon class="pl" points="${[P(0,8,0),P(8,8,0),P(8,8,-.5),P(0,8,-.5)].join(' ')}"/><polygon class="pr" points="${[P(8,0,0),P(8,8,0),P(8,8,-.5),P(8,0,-.5)].join(' ')}"/><polygon class="pt" points="${[P(0,0,0),P(8,0,0),P(8,8,0),P(0,8,0)].join(' ')}"/><path class="gl" d="`;
+ for(let i=1;i<8;i++)s+=`M${P(i,0,0)}L${P(i,8,0)}M${P(0,i,0)}L${P(8,i,0)}`;s+='"/>';
+ const rest=[];
+ for(const b of list){if(b.g){if(b.t=='l'){if(b.o>.02)s+=`<path d="M${P(b.x,b.y,0)}L${P(b.w,b.d,0)}" stroke="${b.c}" stroke-width="2" stroke-dasharray="6 5" opacity="${(.85*b.o).toFixed(2)}"/>`}else s+=box(b)}else rest.push(b)}
+ for(const b of rest)if(b.t=='b'&&b.r>.01){const[X,Y]=Pn(b.x,b.y,0);s+=`<ellipse cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" rx="${(b.r*S).toFixed(1)}" ry="${(b.r*S*.55).toFixed(1)}" fill="#000" opacity="${(.16*b.o).toFixed(2)}"/>`}
+ const dep=b=>(b.lv||0)+(b.t=='b'?b.x+b.y+b.z*.6:b.x+b.w/2+b.y+b.d/2+b.z*.6);
+ rest.sort((a,b)=>dep(a)-dep(b));for(const b of rest)s+=b.t=='b'?ball(b):box(b);return s}
+
+/* ---------- tween engine ---------- */
+const NUM=['x','y','z','w','d','h','r','o'];
+const lerpS=(a,b,e)=>{const r={...b};for(const k of NUM)if(a[k]!=null&&b[k]!=null)r[k]=a[k]+(b[k]-a[k])*e;
+ if(a.c!=b.c)r.c=mix(a.c,b.c,e);if(a.cs&&b.cs)r.cs=b.cs.map((c,i)=>mix(a.cs[i],c,e));else if(a.cs&&!b.cs&&e<1)r.cs=null;return r};
+const zero=s=>({...s,h:0,r:0,o:0});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st=$('stage');let cur=0,mode=0,t=0,last=performance.now(),playing=!reduce,snap=null,swAt=-1e4,shown=[],dirty=true,vis=true,W=600,H=500;
+const roS=new ResizeObserver(()=>{W=st.clientWidth;H=st.clientHeight;st.setAttribute('viewBox',`0 0 ${W} ${H}`);dirty=true});roS.observe(st);
+const ioS=new IntersectionObserver(es=>{vis=es[0].isIntersecting});ioS.observe(st);
+const pre=(L,l)=>l.map(s=>({...s,k:L.id+':'+s.k}));
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ const p=reduce?1:Math.min(1,(now-swAt)/850);
+ if(vis&&(playing||p<1||dirty)){if(playing)t+=dt;const L=LS[cur];let list=pre(L,L.b(mode,t));
+  if(snap&&p<1){const e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2,mp=new Map(list.map(s=>[s.k,s]));
+   const out=list.map(s=>{const f=snap.get(s.k);return lerpS(f&&f.t==s.t?f:zero(s),s,e)});
+   for(const[k,f]of snap){const m2=mp.get(k);if(!m2||m2.t!=f.t)out.push(lerpS(f,zero(f),e))}list=out}
+  shown=list;st.innerHTML=render(list,W,H);dirty=false}
+ requestAnimationFrame(frame)}
+const snapNow=()=>{snap=new Map(shown.map(s=>[s.k,s]));swAt=performance.now()};
+
+/* ---------- UI ---------- */
+const GN=['ทัศนธาตุ','หลักการจัดองค์ประกอบ'];
+$('ls').innerHTML=LS.map((L,i)=>(i==0||LS[i-1].g!=L.g?`<p class="gh">${GN[L.g]}</p>`:'')+`<button class="lb" role="listitem" data-i="${i}"><span>${L.n}</span><small>${L.en}</small></button>`).join('');
+const ico={pause:'<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14" rx="1" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z" fill="currentColor"/></svg>'};
+const setPlay=()=>{$('play').innerHTML=playing?ico.pause:ico.play;$('play').setAttribute('aria-label',playing?'หยุดแอนิเมชัน':'เล่นแอนิเมชัน')};
+function show(){const L=LS[cur];
+ document.querySelectorAll('.lb').forEach(b=>b.setAttribute('aria-current',b.dataset.i==cur));
+ $('grp').textContent=GN[L.g]+' · บทที่ '+(cur+1)+' จาก '+LS.length;
+ $('ttl').innerHTML=L.n+'<span>'+L.en+'</span>';$('def').textContent=L.d;
+ $('modes').innerHTML=L.m.map((m,i)=>`<button class="mb" data-m="${i}" aria-pressed="${i==mode}">${m[0]}</button>`).join('');
+ $('note').textContent=L.m[mode][1];$('pts').innerHTML=L.p.map(x=>'<li>'+x+'</li>').join('');
+ $('capL').textContent=L.n;$('capM').textContent=L.m[mode][0];
+ $('prev').disabled=cur==0;$('next').disabled=cur==LS.length-1}
+function pick(i,scroll){if(i<0||i>=LS.length)return;if(i!=cur){snapNow();cur=i;mode=0}show();
+ try{history.replaceState(null,'','#'+LS[i].id)}catch(e){}
+ const ab=document.querySelector('.lb[aria-current=true]');if(ab&&ab.parentNode.scrollWidth>ab.parentNode.clientWidth)ab.parentNode.scrollTo({left:ab.offsetLeft-40,behavior:reduce?'auto':'smooth'});
+ if(scroll)$('studio').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+$('ls').addEventListener('click',e=>{const b=e.target.closest('.lb');if(b)pick(+b.dataset.i)});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.mb');if(!b||+b.dataset.m==mode)return;snapNow();mode=+b.dataset.m;show()});
+$('prev').onclick=()=>pick(cur-1);$('next').onclick=()=>pick(cur+1);
+$('play').onclick=()=>{playing=!playing;setPlay()};
+
+/* overview cards */
+const thumb=(L,m)=>`<svg viewBox="0 0 320 230" aria-hidden="true">${render(pre(L,L.b(m,1.3)),320,230,1.14)}</svg>`;
+$('cards').innerHTML=[0,1].map(g=>`<h3 class="gt">${GN[g]}</h3><div class="cards">`+LS.map((L,i)=>L.g!=g?'':`<button class="card" data-i="${i}">${thumb(L,L.th)}<div><b>${L.n}</b><i>${L.en}</i><p>${L.d.split(' ')[0]}</p></div></button>`).join('')+'</div>').join('');
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pick(+b.dataset.i,true)});
+
+/* quiz */
+const QZ=[
+ {l:'emphasis',m:0,q:'ภาพนี้ใช้หลักการใดดึงสายตา',a:['จุดเด่นด้วยสี','จังหวะแบบซ้ำ','ความกลมกลืน','พื้นผิวเรียบ'],c:0,e:'ก้อนสีแดงก้อนเดียวต่างจากก้อนอื่นทั้งหมด จึงกลายเป็นจุดเด่น'},
+ {l:'balance',m:1,q:'ไม้กระดกนี้สมดุลแบบใด',a:['สมมาตร','อสมมาตร','ไม่สมดุล','แบบรัศมี'],c:1,e:'สองข้างไม่เหมือนกัน แต่ก้อนใหญ่อยู่ใกล้จุดหมุนและก้อนเล็กอยู่ไกล น้ำหนักจึงเท่ากัน'},
+ {l:'rhythm',m:2,q:'แท่งที่ค่อย ๆ สูงขึ้นแบบนี้คือจังหวะแบบใด',a:['จังหวะซ้ำ','จังหวะสลับ','จังหวะก้าวหน้า','ไม่มีจังหวะ'],c:2,e:'ขนาดและสีเปลี่ยนทีละขั้นไปทางเดียว เรียกว่าจังหวะก้าวหน้า'},
+ {l:'line',m:4,q:'เส้นแบบนี้ให้ความรู้สึกอย่างไร',a:['สงบ ผ่อนคลาย','ตื่นเต้น รุนแรง','มั่นคง สูงส่ง','อ่อนโยน นุ่มนวล'],c:1,e:'เส้นซิกแซกเปลี่ยนทิศกะทันหัน จึงให้ความรู้สึกตื่นเต้นและรุนแรง'},
+ {l:'color',m:3,q:'สีของสองแท่งที่ยกสูงสัมพันธ์กันแบบใด',a:['สีข้างเคียง','สีคู่ตรงข้าม','วรรณะเย็น','แม่สี'],c:1,e:'เหลืองกับม่วงอยู่ตรงข้ามกันบนวงล้อสี จึงเป็นสีคู่ตรงข้าม'},
+ {l:'space',m:1,q:'ส่วนสีฟ้าโปร่งแสงใต้ซุ้มคืออะไร',a:['ที่ว่างบวก','ที่ว่างลบ','พื้นผิว','น้ำหนัก'],c:1,e:'พื้นที่ว่างรอบหรือระหว่างวัตถุคือที่ว่างลบ ตัวซุ้มคือที่ว่างบวก'},
+ {l:'proportion',m:0,q:'สี่เหลี่ยมขนาด 1, 1, 2, 3, 5 ที่ต่อกันนี้แสดงเรื่องใด',a:['สัดส่วนทองคำ','ความขัดแย้ง','กฎสามส่วน','จุดเด่น'],c:0,e:'ลำดับฟีโบนัชชีเข้าใกล้อัตราส่วน 1 ต่อ 1.618 ซึ่งคือสัดส่วนทองคำ'},
+ {l:'unity',m:0,q:'ภาพนี้ขาดหลักการใดมากที่สุด',a:['เอกภาพ','จังหวะก้าวหน้า','ความขัดแย้ง','สี'],c:0,e:'ขนาด สี และตำแหน่งไม่สัมพันธ์กันเลย ภาพจึงขาดเอกภาพ'}];
+let ans={};
+function quiz(){$('qs').innerHTML=QZ.map((q,n)=>{const L=LS.find(x=>x.id==q.l),a=ans[n];
+ return`<div class="q">${thumb(L,q.m)}<div><h3>${n+1}. ${q.q}</h3><div class="opts">${q.a.map((o,i)=>`<button class="ob${a==null?'':i==q.c?' ok':i==a?' no':''}" data-q="${n}" data-a="${i}"${a!=null?' disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="fb">${a==q.c?'ถูกต้อง ':'ยังไม่ถูก '}${q.e}</p>`:''}</div></div>`}).join('');
+ const ok=Object.keys(ans).filter(n=>ans[n]==QZ[n].c).length;$('score').textContent=ok+' / '+QZ.length}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||b.disabled)return;ans[b.dataset.q]=+b.dataset.a;quiz()});
+$('reset').onclick=()=>{ans={};quiz()};
+
+const fromHash=()=>{const i=LS.findIndex(L=>'#'+L.id==location.hash);if(i>=0)pick(i,true)};
+addEventListener('hashchange',fromHash);
+const hi=LS.findIndex(L=>'#'+L.id==location.hash);if(hi>=0)cur=hi;
+setPlay();show();if(hi>0)pick(hi);quiz();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
