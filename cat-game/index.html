@@ -73,6 +73,17 @@ h2{margin:0 0 6px;font-size:20px}
 .dlg input{font:16px Sarabun;width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);margin:10px 0;background:var(--bg);color:var(--ink)}
 .chip{display:inline-flex;align-items:center;gap:6px}
 .chip i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #fff8}
+.shophead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}
+.tabs button{min-height:44px;background:var(--line);color:var(--ink);box-shadow:none;flex:1}
+.tabs button[aria-pressed=true]{background:#ff8fab;color:#2b1638}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.item{border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.item.on{border-color:#ff5d8f;background:light-dark(#fff0f4,#4a2b50)}
+.item svg{width:72px;height:56px;margin:0 auto;display:block}
+.item b{font:600 15px Mitr}
+.item small{color:var(--muted);font-size:13px}
+.item button{min-height:44px;font-size:15px;margin-top:auto}
 </style>
 </head>
 <body>
@@ -115,6 +126,12 @@ h2{margin:0 0 6px;font-size:20px}
         <button data-a="pet" class="alt">ลูบหัว</button>
       </div>
       <div class="log" id="log">แตะที่แมวเพื่อลูบหัวได้นะ</div>
+    </div>
+
+    <div class="panel" id="shop">
+      <div class="shophead"><h2>ร้านค้า</h2><span class="lock">มีขนม <b id="shopTreats">0</b> ชิ้น · ได้ขนมจากการฝึก และตอนแมวโตขึ้น</span></div>
+      <div class="tabs" role="group" aria-label="หมวดสินค้า"><button data-tab="collar" aria-pressed="true">ปลอกคอ</button><button data-tab="hat" aria-pressed="false">หมวก</button></div>
+      <div class="items" id="items"></div>
     </div>
 
     <div class="panel" id="trainPanel">
@@ -164,9 +181,33 @@ function randomCoat(){
   return {c,eyes,seed:Math.random()*1e9|0};
 }
 
+/* ---------- สินค้าในร้าน ---------- */
+const ITEMS=[
+ {id:'c_red',t:'collar',n:'ปลอกคอแดง กระดิ่งทอง',p:3,c:0xd7263d,x:'bell',css:'#d7263d',css2:'#ffc94a'},
+ {id:'c_blue',t:'collar',n:'ปลอกคอฟ้า ป้ายหัวใจ',p:4,c:0x3a86ff,c2:0xff5d8f,x:'heart',css:'#3a86ff',css2:'#ff5d8f'},
+ {id:'c_pink',t:'collar',n:'ปลอกคอชมพู โบว์ขาว',p:5,c:0xff8fab,c2:0xffffff,x:'bow',css:'#ff8fab',css2:'#ffffff'},
+ {id:'c_green',t:'collar',n:'ปลอกคอเขียว กระดิ่งทอง',p:5,c:0x2a9d8f,x:'bell',css:'#2a9d8f',css2:'#ffc94a'},
+ {id:'c_pearl',t:'collar',n:'สร้อยมุก จี้ทับทิม',p:10,c:0xfbf6ee,c2:0xc1121f,x:'pearl',css:'#f3ece0',css2:'#c1121f'},
+ {id:'h_bow',t:'hat',n:'โบว์ติดหู',p:3,c:0xff5d8f,c2:0xffc2d4,x:'bow',css:'#ff5d8f',css2:'#ffc2d4'},
+ {id:'h_party',t:'hat',n:'หมวกปาร์ตี้',p:4,c:0x7b2cbf,c2:0xffc93c,x:'party',css:'#7b2cbf',css2:'#ffc93c'},
+ {id:'h_beanie',t:'hat',n:'หมวกไหมพรม',p:5,c:0xe76f51,c2:0xfaf3e0,x:'beanie',css:'#e76f51',css2:'#faf3e0'},
+ {id:'h_straw',t:'hat',n:'หมวกฟาง',p:6,c:0xe9c46a,c2:0xd7263d,x:'straw',css:'#e9c46a',css2:'#d7263d'},
+ {id:'h_crown',t:'hat',n:'มงกุฎทอง',p:12,c:0xd7263d,c2:0x3a86ff,x:'crown',css:'#ffc94a',css2:'#d7263d'}
+];
+const ICON={
+ bell:(a,b)=>`<ellipse cx="36" cy="22" rx="26" ry="12" fill="none" stroke="${a}" stroke-width="7"/><circle cx="36" cy="40" r="9" fill="${b}"/><circle cx="36" cy="43" r="2" fill="#7a5a00"/>`,
+ heart:(a,b)=>`<ellipse cx="36" cy="22" rx="26" ry="12" fill="none" stroke="${a}" stroke-width="7"/><path d="M36 52l-10-10a6 6 0 0 1 10-8a6 6 0 0 1 10 8z" fill="${b}"/>`,
+ bow:(a,b,hat)=>hat?`<path d="M36 28l-24-12v24zM36 28l24-12v24z" fill="${a}"/><circle cx="36" cy="28" r="6" fill="${b}"/>`:`<ellipse cx="36" cy="22" rx="26" ry="12" fill="none" stroke="${a}" stroke-width="7"/><path d="M36 38l-14-8v16zM36 38l14-8v16z" fill="${b}" stroke="#0002"/>`,
+ pearl:(a,b)=>Array.from({length:12},(_,i)=>{const t=i/12*6.283;return`<circle cx="${36+Math.cos(t)*24}" cy="${24+Math.sin(t)*12}" r="4.5" fill="${a}" stroke="#0002"/>`}).join('')+`<circle cx="36" cy="42" r="6" fill="${b}"/>`,
+ party:(a,b)=>`<path d="M36 6l18 44H18z" fill="${a}"/><path d="M27 28h18M23 38h26" stroke="${b}" stroke-width="5"/><circle cx="36" cy="6" r="5" fill="#fff" stroke="#0002"/>`,
+ beanie:(a,b)=>`<path d="M14 42a22 22 0 0 1 44 0z" fill="${a}"/><rect x="11" y="38" width="50" height="10" rx="5" fill="${b}"/><circle cx="36" cy="14" r="7" fill="${b}"/>`,
+ straw:(a,b)=>`<ellipse cx="36" cy="40" rx="32" ry="9" fill="${a}"/><path d="M22 40a14 16 0 0 1 28 0z" fill="${a}" stroke="#0002"/><rect x="22" y="31" width="28" height="6" fill="${b}"/>`,
+ crown:(a,b)=>`<path d="M14 44V18l11 12 11-18 11 18 11-12v26z" fill="${a}" stroke="#b8860b"/><circle cx="36" cy="36" r="4" fill="${b}"/><circle cx="23" cy="38" r="3" fill="#3a86ff"/><circle cx="49" cy="38" r="3" fill="#3a86ff"/>`
+};
+
 /* ---------- แมว 3 มิติ ---------- */
 const CAT=(()=>{
-  const stub={build(){},setStage(){},setSleep(){},play(){},hit(){return false}};
+  const stub={build(){},wear(){},setStage(){},setSleep(){},play(){},hit(){return false}};
   if(!window.THREE){$('nogl').style.display='block';return stub}
   const T=THREE,box=$('scene'),cv=$('gl');
   let R;
@@ -289,7 +330,55 @@ const CAT=(()=>{
     const wm=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.8});
     for(const s of[-1,1])for(let i=0;i<3;i++){const g=new T.BufferGeometry().setFromPoints([new T.Vector3(s*.09,-.11-i*.02,.36),new T.Vector3(s*.28,-.08-i*.05,.42),new T.Vector3(s*.45,-.07-i*.09,.4)]);face.add(new T.Line(g,wm))}
     root.rotation.y=-.3;
-    rig={root,body,head,face,legs,eyes,ears,tail,nose};
+    const collar=new T.Group();body.add(collar);
+    const hat=new T.Group();face.add(hat);
+    rig={root,body,head,face,legs,eyes,ears,tail,nose,collar,hat};
+    wear(curWear);
+  }
+
+  /* ---- ของแต่งตัว ---- */
+  let curWear={};
+  const lin=c=>new T.Color(c).convertSRGBToLinear();
+  const shiny=(c,o={})=>new T.MeshPhysicalMaterial(Object.assign({color:lin(c),roughness:.35,clearcoat:.8,clearcoatRoughness:.2},o));
+  const gold=()=>new T.MeshPhysicalMaterial({color:lin(0xf5b82e),metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.1,emissive:lin(0x5a3a00)});
+  const add=(geo,mat,par,p,s=[1,1,1],r=[0,0,0])=>{const m=part(geo,mat,par,p,s);m.rotation.set(...r);return m};
+  function clear(gr){while(gr.children.length){const o=gr.children.pop();o.traverse(x=>{if(x.geometry&&x.geometry!==SPH)x.geometry.dispose();if(x.material)x.material.dispose()})}}
+  function wear(w){
+    curWear=w||{};if(!rig)return;
+    const {collar,hat}=rig;clear(collar);clear(hat);
+    const it=ITEMS.find(i=>i.id===curWear.collar);
+    if(it){const band=new T.Group();band.rotation.x=Math.PI/2+.3;collar.add(band);
+      add(new T.TorusGeometry(.36,.042,16,56),shiny(it.c),band,[0,0,0]);
+      const fz=[0,-.17,.36];
+      if(it.x==='bell'){add(SPH,gold(),collar,fz,[.05,.05,.05]);add(new T.TorusGeometry(.02,.006,8,16),gold(),collar,[0,-.12,.355])}
+      if(it.x==='heart'){const hg=new T.Group();hg.position.set(0,-.15,.37);hg.rotation.x=-.3;collar.add(hg);
+        for(const sx of[-1,1])add(SPH,shiny(it.c2),hg,[sx*.022,0,0],[.03,.03,.012]);add(new T.ConeGeometry(.042,.05,16),shiny(it.c2),hg,[0,-.03,0],[1,1,.3],[0,0,Math.PI])}
+      if(it.x==='bow'){const bg=new T.Group();bg.position.set(0,-.1,.37);bg.rotation.x=-.3;collar.add(bg);
+        for(const sx of[-1,1])add(SPH,shiny(it.c2),bg,[sx*.06,0,0],[.06,.04,.02],[0,0,sx*.3]);add(SPH,shiny(it.c2),bg,[0,0,.01],[.025,.025,.02])}
+      if(it.x==='pearl'){band.clear();for(let i=0;i<30;i++){const a=i/30*Math.PI*2;add(SPH,shiny(0xfbf6ee,{sheen:1,sheenColor:new T.Color(.6,.5,.7),roughness:.2}),band,[Math.cos(a)*.36,Math.sin(a)*.36,0],[.04,.04,.04])}
+        add(SPH,shiny(it.c2,{roughness:.05,clearcoat:1}),collar,[0,-.17,.37],[.05,.05,.05])}
+    }
+    const h=ITEMS.find(i=>i.id===curWear.hat);
+    if(h){
+      if(h.x==='party'){const g2=new T.Group();g2.position.set(.06,.31,.02);g2.rotation.z=-.25;g2.scale.setScalar(1.25);hat.add(g2);
+        add(new T.ConeGeometry(.13,.34,32),shiny(h.c),g2,[0,.17,0]);
+        for(let i=0;i<3;i++)add(new T.TorusGeometry(.13-.035*(i+.6),.012,8,32),shiny(h.c2),g2,[0,.06+i*.09,0],[1,1,1],[Math.PI/2,0,0]);
+        add(SPH,shiny(0xffffff,{roughness:.9}),g2,[0,.35,0],[.05,.05,.05])}
+      if(h.x==='beanie'){add(new T.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2),shiny(h.c,{roughness:.9,clearcoat:0,}),hat,[0,.1,-.01],[.41,.32,.38]);
+        add(new T.TorusGeometry(.38,.045,12,48),shiny(h.c2,{roughness:.9,clearcoat:0}),hat,[0,.12,-.01],[1,.95,1],[Math.PI/2+.05,0,0]);
+        add(SPH,shiny(h.c2,{roughness:1,clearcoat:0}),hat,[0,.42,-.01],[.08,.08,.08])}
+      if(h.x==='crown'){const g2=new T.Group();g2.position.set(0,.4,0);g2.rotation.z=.12;g2.scale.setScalar(1.15);hat.add(g2);
+        add(new T.CylinderGeometry(.16,.14,.09,32,1,true),Object.assign(gold(),{side:T.DoubleSide}),g2,[0,0,0]);
+        for(let i=0;i<8;i++){const a=i/8*Math.PI*2;add(new T.ConeGeometry(.03,.08,12),gold(),g2,[Math.sin(a)*.155,.08,Math.cos(a)*.155]);
+          add(SPH,shiny(i%2?h.c:h.c2,{roughness:.05,clearcoat:1}),g2,[Math.sin(a)*.158,0,Math.cos(a)*.158],[.022,.022,.022])}}
+      if(h.x==='straw'){const g2=new T.Group();g2.position.set(0,.33,0);g2.rotation.set(.22,0,.14);hat.add(g2);
+        const m=new T.MeshStandardMaterial({color:lin(h.c),roughness:.95,side:T.DoubleSide});
+        add(new T.CylinderGeometry(.42,.44,.02,48),m,g2,[0,0,0]);add(new T.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),m,g2,[0,0,0],[.2,.17,.2]);
+        add(new T.CylinderGeometry(.205,.205,.05,40,1,true),shiny(h.c2,{side:T.DoubleSide}),g2,[0,.035,0]);
+        add(SPH,shiny(0xfff3a0),g2,[.16,.07,.12],[.04,.04,.02])}
+      if(h.x==='bow'){const g2=new T.Group();g2.position.set(-.21,.3,.08);g2.rotation.set(.2,0,.4);g2.scale.setScalar(1.35);hat.add(g2);
+        for(const sx of[-1,1])add(SPH,shiny(h.c),g2,[sx*.075,0,0],[.08,.055,.025],[0,0,sx*.35]);add(SPH,shiny(h.c2),g2,[0,0,.012],[.032,.032,.028])}
+    }
   }
 
   /* ---- สถานะท่าทาง ---- */
@@ -342,6 +431,7 @@ const CAT=(()=>{
     lookX=lerp(lookX,px*.45,.06);lookY=lerp(lookY,py*.25,.06);
     head.rotation.set(hx+lookY*(1-sl)+sl*.5,lookX*(1-sl)+.25+shake,hz+sl*.35+shake*.4);
     head.position.y=lerp(1.0,1.12,g)-sl*.18;head.position.z=.1+sl*.12;
+    rig.collar.position.set(0,head.position.y-lerp(.31,.2,g)*hs,lerp(.08,.1,g)+sl*.06);rig.collar.scale.set(lerp(1.04,1,g),1,lerp(.95,1,g));
     // ยกขาหน้า
     legs[1].rotation.x=-paw*.7;legs[1].rotation.z=paw*2.0;
     // กะพริบตา / หลับตา
@@ -360,23 +450,24 @@ const CAT=(()=>{
     R.render(scene,cam);
   }
   requestAnimationFrame(frame);
-  return {build,setStage:s=>{stage=s},setSleep:s=>{sleep=s},play,hit};
+  return {build,wear,setStage:s=>{stage=s},setSleep:s=>{sleep=s},play,hit};
 })();
 
 /* ---------- เกม ---------- */
 const STAGES=[{n:'ลูกแมว',need:120},{n:'แมววัยรุ่น',need:280},{n:'แมวโต',need:Infinity}];
 const STATS=[['hunger','อิ่มท้อง','#ff8f5a'],['fun','ความสุข','#ff5d8f'],['energy','พลังงาน','#5aa9e6'],['clean','ความสะอาด','#7bd389']];
 const TRICKS=[{k:'sit',n:'นั่ง',say:'นั่งเรียบร้อย!'},{k:'paw',n:'ยื่นมือ',say:'ไฮไฟว์!'},{k:'jump',n:'กระโดด',say:'ฮึบ!'},{k:'roll',n:'กลิ้งตัว',say:'กลิ้งๆ'},{k:'spin',n:'หมุนตัว',say:'หมุนตัว!'}];
-const fresh=()=>({name:'',stage:0,xp:0,hunger:70,fun:70,energy:80,clean:80,asleep:false,treats:0,born:Date.now(),coat:randomCoat(),tricks:{sit:0,paw:0,jump:0,roll:0,spin:0}});
+const fresh=()=>({name:'',stage:0,xp:0,hunger:70,fun:70,energy:80,clean:80,asleep:false,treats:3,owned:[],wear:{},born:Date.now(),coat:randomCoat(),tricks:{sit:0,paw:0,jump:0,roll:0,spin:0}});
 let S;
 try{S=JSON.parse(localStorage.getItem('catgame'))}catch(e){}
 if(!S||!S.tricks)S=fresh();
 if(!S.coat||!COATS[S.coat.c])S.coat=randomCoat();
+if(!Array.isArray(S.owned))S.owned=[];if(!S.wear||typeof S.wear!=='object')S.wear={};
 const save=()=>{try{localStorage.setItem('catgame',JSON.stringify(S))}catch(e){}};
 const clamp=v=>Math.max(0,Math.min(100,v));
 const coatName=()=>COATS[S.coat.c].n;
 let bubbleT;
-CAT.build(S.coat);
+CAT.build(S.coat);CAT.wear(S.wear);
 
 function say(t,ms=1800){const b=$('bubble');b.textContent=(S.name?S.name+': ':'')+t;b.classList.add('on');clearTimeout(bubbleT);bubbleT=setTimeout(()=>b.classList.remove('on'),ms)}
 function log(t){$('log').textContent=t}
@@ -385,8 +476,8 @@ function gainXP(n){
   if(S.stage>=2)return;
   const avg=(S.hunger+S.fun+S.energy+S.clean)/4;
   S.xp+=n*(avg>60?1.5:avg>30?1:.4);
-  if(S.xp>=STAGES[S.stage].need){S.xp=0;S.stage++;CAT.play('happy');
-    showDlg(S.stage===1?'โตขึ้นแล้ว!':'เป็นแมวโตแล้ว!',S.stage===1?`${S.name} กลายเป็นแมววัยรุ่นแล้ว ดูแลต่ออีกนิดนะ`:`${S.name} โตเต็มที่แล้ว ตอนนี้เริ่มฝึกท่าต่างๆ ได้เลย`,false)}
+  if(S.xp>=STAGES[S.stage].need){S.xp=0;S.stage++;S.treats+=3;CAT.play('happy');
+    showDlg(S.stage===1?'โตขึ้นแล้ว!':'เป็นแมวโตแล้ว!',(S.stage===1?`${S.name} กลายเป็นแมววัยรุ่นแล้ว ดูแลต่ออีกนิดนะ`:`${S.name} โตเต็มที่แล้ว ตอนนี้เริ่มฝึกท่าต่างๆ ได้เลย`)+' ได้ขนมรางวัล 3 ชิ้น เอาไปแลกของที่ร้านได้',false)}
 }
 
 const ACT={
@@ -440,6 +531,24 @@ $('cmdBtn').addEventListener('click',()=>{
   render();save();
 });
 
+// ร้านค้า
+let tab='collar';
+function renderShop(){
+  $('shopTreats').textContent=S.treats;
+  $('items').innerHTML=ITEMS.filter(i=>i.t===tab).map(i=>{const own=S.owned.includes(i.id),on=S.wear[i.t]===i.id;
+    const btn=on?`<button class="alt" data-off="${i.id}">ถอดออก</button>`:own?`<button data-wear="${i.id}">ใส่</button>`:`<button data-buy="${i.id}" ${S.treats<i.p?'disabled':''}>แลก ${i.p} ขนม</button>`;
+    return `<div class="item${on?' on':''}"><svg viewBox="0 0 72 56" aria-hidden="true">${ICON[i.x](i.css,i.css2,i.t==='hat')}</svg><b>${i.n}</b><small>${on?'ใส่อยู่':own?'มีแล้ว':i.p+' ขนม'}</small>${btn}</div>`}).join('');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderShop()}));
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const id=b.dataset.buy||b.dataset.wear||b.dataset.off,it=ITEMS.find(i=>i.id===id);if(!it)return;
+  if(b.dataset.buy){if(S.treats<it.p)return;S.treats-=it.p;S.owned.push(id);S.wear[it.t]=id;say(`ได้${it.n}แล้ว ชอบจัง!`);log(`แลก${it.n}ด้วยขนม ${it.p} ชิ้น แล้วใส่ให้เลย`);CAT.play('happy')}
+  else if(b.dataset.wear){S.wear[it.t]=id;say('สวยไหม?');log(`ใส่${it.n}แล้ว`);CAT.play('happy')}
+  else{delete S.wear[it.t];log(`ถอด${it.n}ออกแล้ว`)}
+  CAT.wear(S.wear);render();save();
+});
+
 function render(){
   const st=STAGES[S.stage];
   $('stats').innerHTML=STATS.map(([k,n,c])=>`<div class="stat"><label><span>${n}</span><span>${Math.round(S[k])}</span></label><div class="bar"><i style="width:${S[k]}%;background:${S[k]<25?'#e63946':c}"></i></div></div>`).join('');
@@ -458,6 +567,7 @@ function render(){
   chip.innerHTML=`<i style="background:${k.base}"></i><i style="background:${k.pat==='calico'?k.patch:k.dark}"></i>`;
   chip.append(`สีขน: ${k.n} · เลี้ยงมาแล้ว ${d} นาที`);$('age').append(chip);
   if(!train)renderTricks();
+  renderShop();
 }
 
 // เวลาผ่านไป
@@ -477,7 +587,7 @@ $('dlgOk').addEventListener('click',()=>{if(dlgName){const v=$('nameIn').value.t
 $('dlgNo').addEventListener('click',()=>{onOk=null;$('dlg').classList.remove('on')});
 $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('dlgOk').click()});
 $('renameBtn').addEventListener('click',()=>showDlg('ตั้งชื่อใหม่','อยากเรียกแมวว่าอะไรดี',true,true));
-$('resetBtn').addEventListener('click',()=>{onOk=()=>{stopTrain();S=fresh();CAT.build(S.coat);newCatDlg()};showDlg('เริ่มใหม่?','แมวตัวนี้จะหายไป แล้วได้ลูกแมวตัวใหม่ สีขนสุ่มใหม่มาแทน',false,true)});
+$('resetBtn').addEventListener('click',()=>{onOk=()=>{stopTrain();S=fresh();CAT.wear(S.wear);CAT.build(S.coat);newCatDlg()};showDlg('เริ่มใหม่?','แมวตัวนี้จะหายไป แล้วได้ลูกแมวตัวใหม่ สีขนสุ่มใหม่มาแทน',false,true)});
 
 render();
 if(!S.name)newCatDlg();
