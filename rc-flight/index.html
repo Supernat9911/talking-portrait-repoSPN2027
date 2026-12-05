@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>สนามบินบังคับ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a Sunday at the model-flying field — breezy, confident, a bit cheeky
+   IDEA: the transmitter in your hands: a scene above, two gimbals below
+   PICTURE: hazy airfield seen from the flight line, a white/cobalt/orange aerobat
+   COLOUR and TYPE: sky blue + grass, graphite transmitter, signal orange; Chakra Petch
+   LAYOUT: scene fills the top, transmitter panel docks below (sides in landscape) */
+:root{color-scheme:dark;--panel:#17191d;--pad:#0b0c0e;--line:#2d3138;--ink:#eef0f2;--mute:#9ba2ab;--acc:#ff5a1f;--ok:#86de74}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--panel);color:var(--ink);font:15px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+#view{position:relative;overflow:hidden;background:#cfdde6}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:10px;right:60px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.chip{background:rgba(14,16,20,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 10px;border-radius:8px;font-size:13px;color:#d9dde2;white-space:nowrap}
+.chip b{font-size:17px;color:#fff;margin-inline-start:5px;font-variant-numeric:tabular-nums}
+#helpBtn{position:absolute;top:8px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,16,20,.6);color:#fff;font:700 20px "Chakra Petch";cursor:pointer}
+#toast{position:absolute;left:50%;bottom:9%;transform:translateX(-50%) rotate(-1.5deg) scale(.85);background:var(--acc);color:#fff;font:700 clamp(24px,5.5vw,42px)/1.02 "Chakra Petch";padding:10px 24px 12px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18);opacity:0;transition:opacity .2s,transform .25s;pointer-events:none;max-width:92%;text-wrap:balance}
+#toast.on{opacity:1;transform:translateX(-50%) rotate(-1.5deg) scale(1)}
+#toast small{display:block;font-size:.42em;font-weight:600;margin-top:4px}
+#warn{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#c62d1d;color:#fff;padding:4px 14px;border-radius:6px;font-weight:600;display:none;white-space:nowrap}
+#intro{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(10,14,20,.25),rgba(10,14,20,.7));padding:16px;z-index:5;overflow:auto}
+#intro[hidden]{display:none}
+.card{background:#17191df2;border:1px solid var(--line);border-radius:18px;padding:22px clamp(18px,4vw,30px);max-width:520px;width:100%}
+.card h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.05;letter-spacing:-.01em}
+.card h1 span{color:var(--acc)}
+.card p{margin:8px 0;color:#c9ced5}
+.card ul{margin:10px 0 0;padding-left:18px;color:#c9ced5;font-size:14px}
+.card li{margin:3px 0}
+kbd{background:#2a2e35;border-radius:4px;padding:0 5px;font:600 13px "Chakra Petch";color:#fff}
+.go{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 20px "Chakra Petch";cursor:pointer}
+.go:focus-visible,.b:focus-visible,#helpBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.panel{background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(8px + env(safe-area-inset-bottom))}
+.tx{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"l r" "b b";gap:8px 12px;max-width:640px;margin:0 auto;align-items:center}
+.sl{grid-area:l}.sr{grid-area:r}.btns{grid-area:b}
+.stk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pad{position:relative;width:min(38vw,168px,23vh);aspect-ratio:1;background:var(--pad);border:2px solid var(--line);border-radius:18px;touch-action:none;cursor:grab}
+.pad::before,.pad::after{content:"";position:absolute;background:#2b3037}
+.pad::before{left:50%;top:7%;bottom:7%;width:1px}
+.pad::after{top:50%;left:7%;right:7%;height:1px}
+.stem{position:absolute;left:50%;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#c5c9cf;transform-origin:0 50%;z-index:1;width:0}
+.knob{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff,#c9ccd1 60%,#8d9299);box-shadow:0 3px 8px rgba(0,0,0,.6);z-index:2}
+.pad.act .knob{background:radial-gradient(circle at 35% 30%,#ffb79a,var(--acc) 60%,#b8340c)}
+.guide{position:absolute;left:6%;right:6%;height:0;border-top:1.5px dashed;font-size:12px;line-height:1;text-align:right;z-index:0;display:none}
+.guide span{position:relative;top:-15px}
+.pad.thr .guide{display:block}
+.g1{color:var(--ok);top:29%}.g2{color:#ff7f6b;top:57%}
+.lab{text-align:center;font-size:13px;color:var(--mute);line-height:1.25}
+.lab b{display:block;color:#fff;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.b{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#22252b;color:#e9ecef;font:600 14px "Chakra Petch";cursor:pointer;white-space:nowrap}
+.b.on{background:#3a2418;border-color:var(--acc);color:#ffcfb8}
+.b.mode{border-color:var(--acc);color:#fff}
+.tele{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;max-width:640px;margin:8px auto 0;font-size:12px;color:#cfd3d8}
+.bar{position:relative;height:5px;background:#2a2e35;border-radius:3px;margin-top:2px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--acc);left:0;width:0}
+.bar.c::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8b919a}
+@media (orientation:landscape) and (max-height:560px){
+ #app{grid-template-rows:1fr}
+ .panel{position:fixed;left:0;right:0;bottom:0;background:none;border:0;padding:0 max(12px,env(safe-area-inset-left)) 10px;pointer-events:none}
+ .tx{max-width:none;grid-template-columns:auto 1fr auto;grid-template-areas:"l b r";align-items:end}
+ .pad{width:min(30vh,150px);background:rgba(11,12,14,.72);pointer-events:auto}
+ .btns{align-self:end;pointer-events:auto}
+ .lab,.tele{display:none}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="view">
+  <div class="hud">
+   <div class="chip">ความเร็ว<b id="hSp">0</b> กม./ชม.</div>
+   <div class="chip">สูง<b id="hAl">0</b> ม.</div>
+   <div class="chip">ห่าง<b id="hDi">0</b> ม.</div>
+   <div class="chip">คะแนน<b id="hSc">0</b></div>
+  </div>
+  <button id="helpBtn" aria-label="วิธีเล่น">?</button>
+  <div id="warn">บินไกลเกินไป — บินกลับมา!</div>
+  <div id="toast"></div>
+  <div id="intro">
+   <div class="card">
+    <h1>สนามบิน<span>บังคับ</span></h1>
+    <p>ยืนอยู่ข้างรันเวย์ บังคับเครื่องผาดแผนด้วยรีโมตสองสติ๊กแบบ Mode 2 ขึ้นบิน ทำท่า แล้วกลับมาลงจอดให้นุ่ม</p>
+    <ul>
+     <li><b>ขึ้นบิน:</b> ดันสติ๊กซ้ายขึ้นจนเลยเส้น <span style="color:var(--ok)">cruise</span> รอเครื่องวิ่งเร็ว แล้วดึงสติ๊กขวาลงเบาๆ</li>
+     <li><b>เลี้ยว:</b> เอียงด้วยไอเลอรอน (สติ๊กขวา ซ้าย-ขวา) แล้วดึงเอเลเวเตอร์</li>
+     <li><b>ไนฟ์เอดจ์:</b> หมุนปีกตั้ง 90° แล้วใช้รัดเดอร์ (สติ๊กซ้าย ซ้าย-ขวา) พยุงหัว</li>
+     <li><b>คีย์บอร์ด:</b> <kbd>W</kbd><kbd>S</kbd> คันเร่ง · <kbd>A</kbd><kbd>D</kbd> รัดเดอร์ · <kbd>↓</kbd> เงยหัว <kbd>↑</kbd> กดหัว · <kbd>←</kbd><kbd>→</kbd> เอียง · <kbd>Space</kbd> ควัน · <kbd>C</kbd> กล้อง · <kbd>R</kbd> รีเซ็ต</li>
+     <li>รองรับจอยเกมด้วย · ท่าที่ได้คะแนน: ม้วนตัว, ลูป, ไนฟ์เอดจ์, บินกลับหัว, ฮอฟเวอร์, โลว์พาส, ลงจอดนุ่ม</li>
+    </ul>
+    <button class="go" id="go">เริ่มบิน</button>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="tx">
+   <div class="stk sl"><div class="pad" id="padL"><div class="guide g1"><span>cruise</span></div><div class="guide g2"><span>approach</span></div><div class="stem"></div><div class="knob"></div></div><div class="lab" id="labL"></div></div>
+   <div class="stk sr"><div class="pad" id="padR"><div class="guide g1"><span>cruise</span></div><div class="guide g2"><span>approach</span></div><div class="stem"></div><div class="knob"></div></div><div class="lab" id="labR"></div></div>
+   <div class="btns">
+    <button class="b mode" id="bMode">MODE 2</button>
+    <button class="b" id="bSmoke">ควัน</button>
+    <button class="b" id="bRate">เรท: ต่ำ</button>
+    <button class="b" id="bCam">กล้อง: นักบิน</button>
+    <button class="b" id="bSnd">เสียง</button>
+    <button class="b" id="bReset">รีเซ็ต</button>
+   </div>
+  </div>
+  <div class="tele">
+   <div><span id="tT">คันเร่ง 0%</span><div class="bar"><i id="bT"></i></div></div>
+   <div><span id="tE">เอเลเวเตอร์ 0%</span><div class="bar c"><i id="bE"></i></div></div>
+   <div><span id="tA">ไอเลอรอน 0%</span><div class="bar c"><i id="bA"></i></div></div>
+   <div><span id="tR">รัดเดอร์ 0%</span><div class="bar c"><i id="bR"></i></div></div>
+  </div>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), V=THREE.Vector3, Q=THREE.Quaternion;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const store={};try{Object.assign(store,JSON.parse(localStorage.getItem('rcfield')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rcfield',JSON.stringify(store))}catch(e){}};
+const cfg={mode:store.mode||2,high:!!store.high,smoke:store.smoke!==false,cam:store.cam||0,snd:store.snd!==false};
+
+/* ---------- scene ---------- */
+const view=$('#view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const HOR=new THREE.Color('#dbe5ea');
+scene.fog=new THREE.Fog(HOR,140,1500);
+const cam=new THREE.PerspectiveCamera(55,1,.1,4000);
+const PILOT=new V(0,1.7,0);cam.position.copy(PILOT);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2500,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new THREE.Color('#5f9bd8')},hor:{value:HOR}},
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,hor;varying vec3 p;void main(){float h=clamp(p.y,0.,1.);gl_FragColor=vec4(mix(hor,top,pow(h,.5)),1.);}'}));
+scene.add(sky);
+scene.add(new THREE.HemisphereLight('#e4f1ff','#a4b394',.85));
+const sun=new THREE.DirectionalLight('#fff4e0',.8);sun.position.set(-200,300,150);scene.add(sun);
+const lam=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+const flat=(w,l,m,x,z,y)=>{const g=new THREE.PlaneGeometry(w,l);g.rotateX(-Math.PI/2);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o};
+{ // ground with soft noise
+ const g=new THREE.PlaneGeometry(4000,4000,140,140);g.rotateX(-Math.PI/2);const c=new THREE.Color(),col=[],P=g.attributes.position;
+ for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),n=Math.sin(x*.012)*Math.cos(z*.015)+Math.sin(x*.04+z*.031)*.5;c.setHSL(.25+n*.012,.4,.4+n*.03+rnd()*.025);col.push(c.r,c.g,c.b)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));scene.add(new THREE.Mesh(g,lam('#fff',{vertexColors:true})));
+ const m1=lam('#7fb35d'),m2=lam('#72a653');
+ for(let i=-30;i<30;i++)flat(6,60,i%2?m1:m2,i*6+3,20,.02);
+ flat(200,10,lam('#5a5d61'),0,14,.04);
+ const wm=lam('#f2f2ee');
+ for(let x=-96;x<100;x+=12)flat(6,.3,wm,x,14,.05);
+ flat(200,.25,wm,0,9.4,.05);flat(200,.25,wm,0,18.6,.05);
+ for(let i=0;i<6;i++)flat(.5,4,wm,-96+i*.9,14,.05);
+ flat(5,3.5,lam('#b9b6ad'),0,0,.04);
+}
+{ // trees
+ const N=260,crowns=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),lam('#fff',{flatShading:true}),N),
+ trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.34,1,6),lam('#6b4f36'),N);
+ const m=new THREE.Matrix4(),q=new Q(),s=new V(),p=new V(),c=new THREE.Color();
+ for(let i=0;i<N;i++){let x,z;
+  if(i<120){x=-320+rnd()*640;z=75+rnd()*55}
+  else do{const a=rnd()*6.283,r=170+rnd()*260;x=Math.cos(a)*r;z=Math.sin(a)*r}while(Math.abs(x)<160&&z>-50&&z<75);
+  const h=6+rnd()*7,r=h*.42;
+  m.compose(p.set(x,h*.45+r*.75,z),q,s.set(r,r*1.15,r));crowns.setMatrixAt(i,m);
+  c.setHSL(.27+rnd()*.06,.35+rnd()*.15,.3+rnd()*.1);crowns.setColorAt(i,c);
+  m.compose(p.set(x,h*.25,z),q,s.set(1,h*.5,1));trunks.setMatrixAt(i,m);
+ }
+ scene.add(crowns,trunks);
+ const hm=lam('#86a088');
+ for(let i=0;i<10;i++){const a=i/10*6.283+rnd(),h=new THREE.Mesh(new THREE.SphereGeometry(1,16,8),hm);h.scale.set(260+rnd()*200,50+rnd()*60,220);h.position.set(Math.cos(a)*1250,-10,Math.sin(a)*1250);scene.add(h)}
+ const cm=new THREE.MeshBasicMaterial({color:'#f2f5f7'});
+ for(let i=0;i<12;i++){const g=new THREE.Group(),a=rnd()*6.283,r=500+rnd()*700;
+  for(let k=0;k<5;k++){const b=new THREE.Mesh(new THREE.SphereGeometry(1,10,7),cm);const sz=18+rnd()*22;b.scale.set(sz*1.5,sz*.6,sz);b.position.set((k-2)*22+rnd()*10,rnd()*8,rnd()*14);g.add(b)}
+  g.position.set(Math.cos(a)*r,170+rnd()*120,Math.sin(a)*r);g.lookAt(0,g.position.y,0);scene.add(g)}
+}
+/* windsock */
+const WIND=new V();let windA=0,windS=2;
+const sock=new THREE.Group();{
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,6,8),lam('#e8e8e8'));pole.position.set(30,3,26);scene.add(pole);
+ sock.position.set(30,5.9,26);scene.add(sock);
+ const segs=[['#ff5a1f',.42,.36],['#f5f5f5',.36,.3],['#ff5a1f',.3,.24],['#f5f5f5',.24,.19]];
+ segs.forEach(([c,r1,r2],i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,.55,12,1,true),lam(c,{side:THREE.DoubleSide}));m.rotation.z=-Math.PI/2;m.position.x=.3+i*.56;sock.add(m)});
+}
+function newWind(){windA=rnd()*6.283;windS=1+rnd()*2.5;WIND.set(Math.cos(windA)*windS,0,Math.sin(windA)*windS)}
+
+/* ---------- aeroplane (local +Z nose, +Y up, -X right wing) ---------- */
+const plane=new THREE.Group();scene.add(plane);
+const parts={};{
+ const W=lam('#f4f3ef',{flatShading:true}),B=lam('#1f4fd1',{flatShading:true}),O=lam('#ff5a1f',{flatShading:true}),D=lam('#24272c'),G=lam('#2c4a6b');
+ const box=(w,h,l,m,x,y,z,par=plane)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);o.position.set(x,y,z);par.add(o);return o};
+ const hinge=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);plane.add(g);return g};
+ box(.2,.24,.7,W,0,0,.27);box(.15,.19,.5,W,0,.015,-.3);box(.1,.13,.36,W,0,.035,-.7);
+ box(.206,.07,.95,B,0,-.03,.05);box(.004,.06,.5,O,0,.06,-.35);
+ const cowl=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.16,12),O);cowl.rotation.x=Math.PI/2;cowl.position.z=.68;plane.add(cowl);
+ const sp=new THREE.Mesh(new THREE.ConeGeometry(.05,.11,12),O);sp.rotation.x=Math.PI/2;sp.position.z=.81;plane.add(sp);
+ const can=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),G);can.scale.set(.085,.085,.22);can.position.set(0,.12,.22);plane.add(can);
+ box(1.8,.035,.28,W,0,-.02,.18);box(.24,.032,.08,W,0,-.02,0);
+ [1,-1].forEach(s=>{box(.24,.038,.282,B,s*.78,-.02,.18);box(.04,.04,.28,O,s*.5,-.02,.18)});
+ parts.aL=hinge(.51,-.02,.04);box(.78,.03,.08,O,0,0,-.04,parts.aL);
+ parts.aR=hinge(-.51,-.02,.04);box(.78,.03,.08,O,0,0,-.04,parts.aR);
+ box(.72,.025,.13,W,0,.03,-.74);
+ parts.el=hinge(0,.03,-.805);box(.72,.022,.09,O,0,0,-.045,parts.el);
+ box(.024,.26,.15,B,0,.2,-.72);
+ parts.ru=hinge(0,.19,-.8);box(.022,.36,.1,O,0,0,-.05,parts.ru);
+ [1,-1].forEach(s=>{const l=box(.025,.27,.045,D,s*.12,-.17,.27);l.rotation.z=s*.45;
+  const w=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.04,14),D);w.rotation.z=Math.PI/2;w.position.set(s*.2,-.28,.27);plane.add(w)});
+ const tw=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.02,10),D);tw.rotation.z=Math.PI/2;tw.position.set(0,-.131,-.8);plane.add(tw);
+ parts.prop=new THREE.Group();parts.prop.position.z=.87;plane.add(parts.prop);
+ parts.blades=box(.045,.48,.012,D,0,0,0,parts.prop);
+ parts.disc=new THREE.Mesh(new THREE.CircleGeometry(.24,24),new THREE.MeshBasicMaterial({color:'#333',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));parts.prop.add(parts.disc);
+}
+const shadow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;scene.add(m);return m})();
+
+/* ---------- smoke particles ---------- */
+const NP=1000,pPos=new Float32Array(NP*3),pA=new Float32Array(NP),pS=new Float32Array(NP),pD=new Float32Array(NP),pL=new Float32Array(NP),pM=new Float32Array(NP),pV=new Float32Array(NP*3);let pI=0;
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pPos,3));pg.setAttribute('aA',new THREE.BufferAttribute(pA,1));pg.setAttribute('aS',new THREE.BufferAttribute(pS,1));pg.setAttribute('aD',new THREE.BufferAttribute(pD,1));
+const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uH:{value:600}},
+ vertexShader:'attribute float aA,aS,aD;varying float vA,vD;uniform float uH;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=min(aS*projectionMatrix[1][1]*uH*.5/-mv.z,400.);gl_Position=projectionMatrix*mv;vA=aA;vD=aD;}',
+ fragmentShader:'varying float vA,vD;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(.97),vec3(.18,.17,.16),vD),(1.-smoothstep(.15,.5,d))*vA*.6);}'});
+const pts=new THREE.Points(pg,pmat);pts.frustumCulled=false;scene.add(pts);
+function emit(p,v,life,size,dark){const i=pI;pI=(pI+1)%NP;pPos[i*3]=p.x;pPos[i*3+1]=p.y;pPos[i*3+2]=p.z;pV[i*3]=v.x;pV[i*3+1]=v.y;pV[i*3+2]=v.z;pL[i]=pM[i]=life;pS[i]=size;pD[i]=dark}
+function updParticles(dt){for(let i=0;i<NP;i++){if(pL[i]<=0){pA[i]=0;continue}pL[i]-=dt;const k=pL[i]/pM[i];pA[i]=Math.max(k,0)*Math.min(1,(1-k)*12);pS[i]+=dt*(pD[i]?2.5:.55);
+ pPos[i*3]+=(pV[i*3]+WIND.x)*dt;pPos[i*3+1]+=pV[i*3+1]*dt;pPos[i*3+2]+=(pV[i*3+2]+WIND.z)*dt;pV[i*3]*=.97;pV[i*3+1]*=.97;pV[i*3+2]*=.97}
+ pg.attributes.position.needsUpdate=pg.attributes.aA.needsUpdate=pg.attributes.aS.needsUpdate=pg.attributes.aD.needsUpdate=true}
+
+/* ---------- flight model ---------- */
+const GH=.298,REST=.175;
+const S={pos:new V(),vel:new V(),q:new Q(),w:new V(),ground:true,crash:0,air:0};
+const I={thr:0,ele:0,ail:0,rud:0};
+const F=new V(),U=new V(),R=new V(),acc=new V(),air=new V(),vp=new V(),ld=new V(),tv=new V(),dq=new Q(),eu=new THREE.Euler();
+const PTS=[[.2,-.35,.27],[-.2,-.35,.27],[0,-.161,-.8],[.9,-.02,.18],[-.9,-.02,.18],[0,0,.86],[0,.38,-.8],[0,.2,.22]].map(a=>new V(...a));
+const axes=()=>{F.set(0,0,1).applyQuaternion(S.q);U.set(0,1,0).applyQuaternion(S.q);R.crossVectors(F,U)};
+const cl=a=>{const A=Math.abs(a),k=ss(.22,.4,A);return a*(1-k)+.22*Math.sin(2*a)*k};
+function lowest(){let lo=1e9,id=-1;PTS.forEach((p,i)=>{const y=tv.copy(p).applyQuaternion(S.q).y;if(y<lo){lo=y;id=i}});return[S.pos.y+lo,id]}
+function levelOnGround(){axes();const yaw=Math.atan2(F.x,F.z),pit=clamp(Math.asin(clamp(F.y,-1,1)),-.05,REST);S.q.setFromEuler(eu.set(-pit,yaw,0,'YXZ'));S.w.x=0;S.w.y=Math.min(S.w.y,0)}
+function reset(){S.pos.set(-60,GH,14);S.vel.set(0,0,0);S.w.set(0,0,0);S.q.setFromEuler(eu.set(-REST,Math.PI/2,0,'YXZ'));S.ground=true;S.crash=0;S.air=0;plane.visible=true;
+ setChan('thr',1);setChan('ail',0);setChan('ele',0);setChan('rud',0);newWind();Object.keys(T).forEach(k=>T[k]=0);look.copy(S.pos)}
+function step(dt){
+ axes();air.copy(S.vel).sub(WIND);const sp=air.length(),vf=air.dot(F),vu=air.dot(U),vr=air.dot(R);
+ const alpha=Math.atan2(-vu,vf),beta=Math.atan2(vr,vf);
+ acc.set(0,-9.81,0).addScaledVector(F,I.thr*22*Math.max(0,1-Math.max(vf,0)/40));
+ vp.copy(air).addScaledVector(R,-vr);const vp2=vp.lengthSq();
+ if(vp2>.01){ld.crossVectors(R,vp).normalize();acc.addScaledVector(ld,.9*vp2*cl(alpha+.012))}
+ vp.copy(air).addScaledVector(U,-vu);const vs2=vp.lengthSq();
+ if(vs2>.01){ld.crossVectors(U,vp).normalize();acc.addScaledVector(ld,.3*vs2*cl(beta))}
+ const sa=Math.sin(alpha),sb=Math.sin(beta);acc.addScaledVector(air,-(.008+.06*sa*sa+.05*sb*sb)*sp);
+ const rt=cfg.high?{r:5.5,p:4,y:2.6}:{r:3,p:2.2,y:1.5};
+ const eA=clamp(sp/12,0,1),eE=clamp(sp/12+I.thr*.9*clamp(1-vf/20,.25,1),0,1.25);
+ let pt=I.ail*rt.r*eA,qt=I.ele*rt.p*eE-sa*4*eA*clamp(sp/15,.3,1.4),yt=-I.rud*rt.y*eE-sb*3*eA;
+ if(S.ground){const pit=Math.asin(clamp(F.y,-1,1));pt=0;qt+=(REST-pit)*3*(1-clamp(sp/10,0,1));yt=-I.rud*1.6*clamp(sp/2.5,0,1)-I.rud*I.thr*.8}
+ const k=Math.min(1,dt*9);S.w.x+=(pt-S.w.x)*k;S.w.y+=(qt-S.w.y)*k;S.w.z+=(yt-S.w.z)*k;
+ tv.set(-S.w.y,S.w.z,S.w.x);const ang=tv.length()*dt;if(ang>1e-6){dq.setFromAxisAngle(tv.normalize(),ang);S.q.multiply(dq).normalize()}
+ S.vel.addScaledVector(acc,dt);
+ if(S.ground){const fh=tv.set(F.x,0,F.z).normalize(),lx=-fh.z,lz=fh.x,vl=S.vel.x*lx+S.vel.z*lz;
+  S.vel.x-=lx*vl*Math.min(1,dt*14);S.vel.z-=lz*vl*Math.min(1,dt*14);
+  const vfw=S.vel.x*fh.x+S.vel.z*fh.z,fr=Math.min(Math.abs(vfw),(.8+(I.thr<.05?3:0))*dt)*Math.sign(vfw);S.vel.x-=fh.x*fr;S.vel.z-=fh.z*fr}
+ S.pos.addScaledVector(S.vel,dt);
+ let [lo,id]=lowest();
+ if(lo<0){
+  if(!S.ground){const roll=Math.abs(Math.asin(clamp(R.y,-1,1)));
+   if(id>2||S.vel.y<-3.8||roll>.5||Math.asin(clamp(F.y,-1,1))<-.3)return crash();
+   S.ground=true;if(S.air>4)landed()}
+  S.pos.y-=lo;if(S.vel.y<0)S.vel.y=0;levelOnGround();[lo]=lowest();S.pos.y-=Math.min(lo,0);
+ }else if(lo>.06)S.ground=false;
+ if(!S.ground)S.air+=dt;else if(Math.hypot(S.vel.x,S.vel.z)<1)S.air=0;
+}
+function crash(){S.crash=3;plane.visible=false;const v=new V();for(let i=0;i<60;i++){v.set(rnd()-.5,rnd()*1.2,rnd()-.5).multiplyScalar(4);emit(S.pos,v,3+rnd()*2,1+rnd()*1.5,1)}
+ toast('ตกแล้ว!','รีเซ็ตอัตโนมัติใน 3 วินาที · กด R เพื่อเริ่มใหม่ทันที');boom()}
+
+/* ---------- tricks & score ---------- */
+const T={roll:0,loop:0,ke:0,keA:0,inv:0,invA:0,hov:0,hovA:0,lp:0};let score=0,best=store.best||0;
+function award(t,sub,pts){score+=pts;if(score>best){best=score;store.best=best;save()}toast(t,sub+' · +'+pts)}
+function landed(){const vy=Math.abs(S.vel.y),onRw=Math.abs(S.pos.z-14)<5&&Math.abs(S.pos.x)<100;
+ const p=Math.round((vy<1?150:vy<2?100:60)*(onRw?1.5:1));award(vy<1?'ลงจอดนุ่มกริบ':'ลงจอดได้',onRw?'บนรันเวย์':'นอกรันเวย์',p)}
+function tricks(dt){if(S.ground||S.crash){T.roll=T.loop=T.ke=T.inv=T.hov=0;return}
+ axes();const alt=S.pos.y,sp=S.vel.length(),hs=Math.hypot(S.vel.x,S.vel.z);
+ T.roll+=S.w.x*dt;if(Math.abs(S.w.x)<.6)T.roll*=1-dt*1.2;
+ if(Math.abs(T.roll)>6.283){T.roll=0;award('ม้วนตัวครบรอบ','AXIAL ROLL',100)}
+ T.loop+=S.w.y*dt;if(Math.abs(S.w.y)<.4)T.loop*=1-dt*.6;
+ if(Math.abs(T.loop)>6.283&&alt>3){T.loop=0;award(S.w.y>0?'ลูป!':'ลูปกลับหัว!','LOOP',150)}
+ const ke=Math.abs(R.y)>.85&&sp>8&&alt>3&&S.vel.y>-2.5;T.ke=ke?T.ke+dt:0;
+ if(T.ke>3){T.ke=0;award('ปีกตั้งฉาก!','ไนฟ์เอดจ์ 3 วินาที',120)}
+ const inv=U.y<-.85&&alt>5&&sp>8;T.inv=inv?T.inv+dt:0;
+ if(T.inv>4){T.inv=0;award('บินกลับหัว','INVERTED 4 วินาที',100)}
+ const hov=F.y>.85&&hs<3&&Math.abs(S.vel.y)<2.5&&alt>3;T.hov=hov?T.hov+dt:0;
+ if(T.hov>3){T.hov=0;award('ฮอฟเวอร์!','ห้อยใบพัด 3 วินาที',200)}
+ const lp=S.air>6&&alt<4&&hs>14&&Math.abs(S.pos.z-14)<6&&Math.abs(S.pos.x)<80&&U.y>.7;
+ if(lp)T.lp+=dt;else if(T.lp>1.5){T.lp=0;award('โลว์พาส','เฉียดรันเวย์',80)}else T.lp=0}
+let tT=0;const toastEl=$('#toast');
+function toast(t,sub){toastEl.textContent=t;const s=document.createElement('small');s.textContent=sub;toastEl.append(s);toastEl.classList.add('on');tT=2.2}
+
+/* ---------- sticks ---------- */
+const pads={L:{el:$('#padL'),x:0,y:1,drag:false},R:{el:$('#padR'),x:0,y:0,drag:false}};
+const MAP=()=>cfg.mode===2?{rud:['L','x'],thr:['L','y'],ail:['R','x'],ele:['R','y']}:{rud:['L','x'],ele:['L','y'],ail:['R','x'],thr:['R','y']};
+const getChan=c=>{const[p,a]=MAP()[c];return pads[p][a]},setChan=(c,v)=>{const[p,a]=MAP()[c];pads[p][a]=clamp(v,-1,1)};
+const isThrAxis=(p,a)=>{const m=MAP().thr;return m[0]===p&&m[1]===a};
+Object.entries(pads).forEach(([id,P])=>{const el=P.el;let sx,sy,ox,oy;
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.drag=true;el.classList.add('act');sx=e.clientX;sy=e.clientY;ox=P.x;oy=P.y;e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(!P.drag)return;const h=el.clientWidth*.38;P.x=clamp(ox+(e.clientX-sx)/h,-1,1);P.y=clamp(oy+(e.clientY-sy)/h,-1,1)});
+ const up=()=>{P.drag=false;el.classList.remove('act')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+function labels(){const m=cfg.mode===2;$('#labL').innerHTML=m?'<b>สติ๊กซ้าย</b>คันเร่ง / รัดเดอร์':'<b>สติ๊กซ้าย</b>เอเลเวเตอร์ / รัดเดอร์';
+ $('#labR').innerHTML=m?'<b>สติ๊กขวา</b>เอเลเวเตอร์ / ไอเลอรอน':'<b>สติ๊กขวา</b>คันเร่ง / ไอเลอรอน';
+ pads.L.el.classList.toggle('thr',m);pads.R.el.classList.toggle('thr',!m);$('#bMode').textContent='MODE '+cfg.mode}
+const keys={};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter'))return;keys[e.code]=true;
+ if(e.code==='Space'){toggleSmoke();e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();if(e.code.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keyup',e=>keys[e.code]=false);
+const kv=(a,b)=>(keys[a]?1:0)-(keys[b]?1:0);
+function readInputs(dt){const kc={ail:kv('ArrowRight','ArrowLeft'),ele:kv('ArrowDown','ArrowUp'),rud:kv('KeyD','KeyA')};
+ const gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g):null;const dz=v=>Math.abs(v)<.06?0:v;
+ for(const c of['ail','ele','rud']){const[p,a]=MAP()[c];if(pads[p].drag)continue;let t=kc[c];
+  if(gp){const g=c==='rud'?dz(gp.axes[0]):c==='ail'?dz(gp.axes[2]||0):dz(gp.axes[3]||0);if(g){setChan(c,g);continue}}
+  const v=getChan(c);setChan(c,v+clamp(t-v,-dt*6,dt*6))}
+ const[tp]=MAP().thr;if(!pads[tp].drag){let d=kv('KeyS','KeyW');if(gp)d+=dz(gp.axes[1]);if(d)setChan('thr',getChan('thr')+d*dt*.9)}
+ const e=x=>x*.65+x*x*x*.35;I.thr=(1-getChan('thr'))/2;I.ele=e(getChan('ele'));I.ail=e(getChan('ail'));I.rud=getChan('rud')}
+function drawPads(){for(const P of Object.values(pads)){const w=P.el.clientWidth,kx=P.x*w*.38,ky=P.y*w*.38,k=P.el.querySelector('.knob'),s=P.el.querySelector('.stem');
+ k.style.transform=`translate(calc(-50% + ${kx}px),calc(-50% + ${ky}px))`;s.style.width=Math.hypot(kx,ky)+'px';s.style.transform=`rotate(${Math.atan2(ky,kx)}rad)`;
+ P.el.classList.toggle('act',P.drag||Math.hypot(P.x,isThrAxis(P===pads.L?'L':'R','y')?0:P.y)>.05)}}
+function tele(){const pct=v=>Math.round(Math.abs(v)*100);
+ $('#tT').textContent=`คันเร่ง ${pct(I.thr)}%`;$('#bT').style.width=I.thr*100+'%';
+ const bi=(id,v)=>{const b=$(id);b.style.left=(v<0?50+v*50:50)+'%';b.style.width=Math.abs(v)*50+'%'};
+ $('#tE').textContent=`เอเลเวเตอร์ ${I.ele>=0?'ขึ้น':'ลง'} ${pct(I.ele)}%`;bi('#bE',I.ele);
+ $('#tA').textContent=`ไอเลอรอน ${I.ail>=0?'ขวา':'ซ้าย'} ${pct(I.ail)}%`;bi('#bA',I.ail);
+ $('#tR').textContent=`รัดเดอร์ ${I.rud>=0?'ขวา':'ซ้าย'} ${pct(I.rud)}%`;bi('#bR',I.rud)}
+
+/* ---------- buttons ---------- */
+const CAMS=['นักบิน','นักบิน (มุมกว้าง)','ไล่หลัง'];
+function syncBtns(){$('#bSmoke').classList.toggle('on',cfg.smoke);$('#bRate').textContent='เรท: '+(cfg.high?'สูง (3D)':'ต่ำ');$('#bRate').classList.toggle('on',cfg.high);
+ $('#bCam').textContent='กล้อง: '+CAMS[cfg.cam];$('#bSnd').classList.toggle('on',cfg.snd);$('#bSnd').textContent=cfg.snd?'เสียง: เปิด':'เสียง: ปิด';
+ Object.assign(store,{mode:cfg.mode,high:cfg.high,smoke:cfg.smoke,cam:cfg.cam,snd:cfg.snd});save()}
+function toggleSmoke(){cfg.smoke=!cfg.smoke;syncBtns()}
+function cycleCam(){cfg.cam=(cfg.cam+1)%3;syncBtns()}
+$('#bMode').onclick=()=>{const t=getChan('thr'),e=getChan('ele');cfg.mode=cfg.mode===2?1:2;setChan('thr',t);setChan('ele',e);
+ const o=MAP().thr[0]==='L'?'R':'L';pads[o].y=0;labels();syncBtns()};
+$('#bSmoke').onclick=toggleSmoke;$('#bRate').onclick=()=>{cfg.high=!cfg.high;syncBtns()};$('#bCam').onclick=cycleCam;
+$('#bSnd').onclick=()=>{cfg.snd=!cfg.snd;syncBtns()};$('#bReset').onclick=reset;
+$('#helpBtn').onclick=()=>{$('#intro').hidden=false;$('#go').textContent='บินต่อ';$('#go').focus()};
+$('#go').onclick=()=>{$('#intro').hidden=true;initAudio()};
+
+/* ---------- audio ---------- */
+let ac,o1,o2,gn,lp;
+function initAudio(){if(ac){ac.resume&&ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();
+ o1=ac.createOscillator();o2=ac.createOscillator();o1.type='sawtooth';o2.type='square';lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;gn=ac.createGain();gn.gain.value=0;
+ o1.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(ac.destination);o1.start();o2.start()}catch(e){ac=null}}
+function sound(dist){if(!ac)return;const on=cfg.snd&&!S.crash&&$('#intro').hidden,f=60+I.thr*190+S.vel.length()*1.6,t=ac.currentTime;
+ o1.frequency.setTargetAtTime(f,t,.08);o2.frequency.setTargetAtTime(f*.5,t,.08);gn.gain.setTargetAtTime(on?(.012+I.thr*.06)/(1+dist/50):0,t,.1)}
+function boom(){if(!ac||!cfg.snd)return;const b=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
+ const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.35;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()}
+
+/* ---------- loop ---------- */
+const look=new V(),camChase=new V(),tail=new V(),hSp=$('#hSp'),hAl=$('#hAl'),hDi=$('#hDi'),hSc=$('#hSc'),warn=$('#warn');
+let last=performance.now(),acc2=0,smokeT=0,propA=0,fov=55,hudT=0;
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pmat.uniforms.uH.value=h*renderer.getPixelRatio()});ro.observe(view);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ readInputs(dt);
+ if(S.crash){S.crash-=dt;if(S.crash<=0)reset()}
+ else{acc2+=dt;while(acc2>=1/120){step(1/120);acc2-=1/120;if(S.crash)break}}
+ tricks(dt);axes();
+ plane.position.copy(S.pos);plane.quaternion.copy(S.q);
+ parts.aL.rotation.x=-I.ail*.45;parts.aR.rotation.x=I.ail*.45;parts.el.rotation.x=I.ele*.5;parts.ru.rotation.y=I.rud*.5;
+ propA+=(I.thr*90+(S.crash?0:4))*dt;parts.prop.rotation.z=propA;parts.blades.visible=I.thr<.2;parts.disc.material.opacity=I.thr<.2?0:.12+I.thr*.15;
+ shadow.position.set(S.pos.x,.06,S.pos.z);const sh=1.6+S.pos.y*.05;shadow.scale.set(sh,sh,1);shadow.material.opacity=plane.visible?clamp(1-S.pos.y/40,0,1):0;
+ if(cfg.smoke&&!S.crash&&!S.ground&&I.thr>.02){smokeT+=dt;while(smokeT>.012){smokeT-=.012;tail.set(0,0,-.85).applyQuaternion(S.q).add(S.pos);emit(tail,ld.copy(S.vel).multiplyScalar(.15).add(new V(0,.3,0)),5.5,.35,0)}}
+ updParticles(dt);
+ sock.rotation.y=-windA+Math.sin(now*.0021)*.12;sock.rotation.z=-(1-clamp(windS/4,0,1))*1.1+Math.sin(now*.0047)*.05;
+ const dist=S.pos.distanceTo(PILOT);
+ if(cfg.cam<2){cam.position.copy(PILOT);look.lerp(S.pos,1-Math.exp(-dt*9));cam.lookAt(look);
+  const tf=cfg.cam===0?clamp(2*Math.atan(5.5/Math.max(dist,1))*57.3,9,62):62;fov+=(tf-fov)*(1-Math.exp(-dt*3))}
+ else{const fh=tv.set(F.x,0,F.z);if(fh.lengthSq()<.01)fh.set(1,0,0);fh.normalize();camChase.copy(S.pos).addScaledVector(fh,-7).add(new V(0,2.2,0));camChase.y=Math.max(camChase.y,1);
+  cam.position.lerp(camChase,1-Math.exp(-dt*3.5));look.lerp(S.pos,1-Math.exp(-dt*10));cam.lookAt(look);fov+=(60-fov)*(1-Math.exp(-dt*3))}
+ cam.fov=fov;cam.updateProjectionMatrix();sky.position.copy(cam.position);
+ hudT-=dt;if(hudT<=0){hudT=.1;hSp.textContent=Math.round(S.vel.length()*3.6);hAl.textContent=Math.max(0,S.pos.y-GH).toFixed(S.pos.y<10?1:0);hDi.textContent=Math.round(Math.hypot(S.pos.x,S.pos.z));hSc.textContent=score+(best>score?' / '+best:'');tele()}
+ const far=Math.hypot(S.pos.x,S.pos.z);warn.style.display=far>450?'block':'none';if(far>900&&!S.crash)reset();
+ if(tT>0){tT-=dt;if(tT<=0)toastEl.classList.remove('on')}
+ drawPads();sound(dist);
+ renderer.render(scene,cam);requestAnimationFrame(frame)}
+labels();syncBtns();reset();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
