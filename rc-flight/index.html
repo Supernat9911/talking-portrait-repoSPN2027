@@ -62,6 +62,12 @@ kbd{background:#2a2e35;border-radius:4px;padding:0 5px;font:600 13px "Chakra Pet
 .bar{position:relative;height:5px;background:#2a2e35;border-radius:3px;margin-top:2px;overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;background:var(--acc);left:0;width:0}
 .bar.c::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8b919a}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.pk{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#1f2228;color:#e9ecef;font:500 13px/1.3 "Chakra Petch";cursor:pointer;min-height:44px}
+.pk b{display:block;font-size:17px;color:#fff;margin-bottom:2px}
+.pk[aria-pressed=true]{border-color:var(--acc);background:#3a2418}
+.pk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hp[hidden]{display:none}
 @media (orientation:landscape) and (max-height:560px){
  #app{grid-template-rows:1fr}
  .panel{position:fixed;left:0;right:0;bottom:0;background:none;border:0;padding:0 max(12px,env(safe-area-inset-left)) 10px;pointer-events:none}
@@ -88,8 +94,19 @@ kbd{background:#2a2e35;border-radius:4px;padding:0 5px;font:600 13px "Chakra Pet
   <div id="intro">
    <div class="card">
     <h1>สนามบิน<span>บังคับ</span></h1>
-    <p>ยืนอยู่ข้างรันเวย์ บังคับเครื่องผาดแผนด้วยรีโมตสองสติ๊กแบบ Mode 2 ขึ้นบิน ทำท่า แล้วกลับมาลงจอดให้นุ่ม</p>
-    <ul>
+    <p>ยืนอยู่ข้างรันเวย์ บังคับเครื่องด้วยรีโมตสองสติ๊กแบบ Mode 2 ขึ้นบิน ทำท่า แล้วกลับมาลงจอดให้นุ่ม</p>
+    <div class="pick" role="group" aria-label="เลือกเครื่อง">
+     <button class="pk" data-c="plane"><b>เครื่องบินผาดแผน</b>ขึ้นจากรันเวย์ ลูป ม้วนตัว ไนฟ์เอดจ์</button>
+     <button class="pk" data-c="heli"><b>ฮอ 3D</b>ขึ้นลงแนวดิ่ง ฟลิป พิรูเอ็ต ฮอฟเวอร์กลับหัว</button>
+    </div>
+    <ul class="hp" id="hpHeli">
+     <li><b>ขึ้นบิน:</b> รอใบพัดหมุนเต็มรอบ แล้วดันสติ๊กซ้ายขึ้นเลยเส้น <span style="color:var(--ok)">hover</span> ช้าๆ ฮอจะลอยขึ้น สติ๊กซ้ายตรงกลาง = พิทช์ศูนย์ (ไม่มีแรงยก)</li>
+     <li><b>ไซคลิก (สติ๊กขวา):</b> ดันไปข้างหน้า = ก้มหัวพุ่งไปหน้า · ซ้าย-ขวา = เอียงไถลข้าง · ไจโรล็อกท่าไว้ ปล่อยสติ๊กแล้วฮอจะค้างมุมเดิม ต้องแก้กลับเอง</li>
+     <li><b>บินกลับหัว:</b> ฟลิปให้หัวกลับ แล้วดึงสติ๊กซ้ายลงไปเส้น <span style="color:#ff7f6b">inverted</span> (พิทช์ลบ) แรงยกจะดันขึ้นฟ้าแม้กลับหัว</li>
+     <li><b>คีย์บอร์ด:</b> <kbd>W</kbd><kbd>S</kbd> คอลเลคทีฟ · <kbd>A</kbd><kbd>D</kbd> หมุนหาง · <kbd>↑</kbd><kbd>↓</kbd> ไซคลิกหน้า-หลัง · <kbd>←</kbd><kbd>→</kbd> ไซคลิกซ้าย-ขวา · <kbd>Space</kbd> ควัน · <kbd>C</kbd> กล้อง · <kbd>R</kbd> รีเซ็ต</li>
+     <li>ท่าที่ได้คะแนน: ฮอฟเวอร์นิ่ง, ฟลิป, โรล, พิรูเอ็ต, ฮอฟเวอร์กลับหัว, บินกลับหัว, ลงจอดบนแป้น H</li>
+    </ul>
+    <ul class="hp" id="hpPlane">
      <li><b>ขึ้นบิน:</b> ดันสติ๊กซ้ายขึ้นจนเลยเส้น <span style="color:var(--ok)">cruise</span> รอเครื่องวิ่งเร็ว แล้วดึงสติ๊กขวาลงเบาๆ</li>
      <li><b>เลี้ยว:</b> เอียงด้วยไอเลอรอน (สติ๊กขวา ซ้าย-ขวา) แล้วดึงเอเลเวเตอร์</li>
      <li><b>ไนฟ์เอดจ์:</b> หมุนปีกตั้ง 90° แล้วใช้รัดเดอร์ (สติ๊กซ้าย ซ้าย-ขวา) พยุงหัว</li>
@@ -105,6 +122,7 @@ kbd{background:#2a2e35;border-radius:4px;padding:0 5px;font:600 13px "Chakra Pet
    <div class="stk sl"><div class="pad" id="padL"><div class="guide g1"><span>cruise</span></div><div class="guide g2"><span>approach</span></div><div class="stem"></div><div class="knob"></div></div><div class="lab" id="labL"></div></div>
    <div class="stk sr"><div class="pad" id="padR"><div class="guide g1"><span>cruise</span></div><div class="guide g2"><span>approach</span></div><div class="stem"></div><div class="knob"></div></div><div class="lab" id="labR"></div></div>
    <div class="btns">
+    <button class="b mode" id="bCraft">เครื่องบิน</button>
     <button class="b mode" id="bMode">MODE 2</button>
     <button class="b" id="bSmoke">ควัน</button>
     <button class="b" id="bRate">เรท: ต่ำ</button>
@@ -129,7 +147,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const store={};try{Object.assign(store,JSON.parse(localStorage.getItem('rcfield')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('rcfield',JSON.stringify(store))}catch(e){}};
-const cfg={mode:store.mode||2,high:!!store.high,smoke:store.smoke!==false,cam:store.cam||0,snd:store.snd!==false};
+const cfg={mode:store.mode||2,high:!!store.high,smoke:store.smoke!==false,cam:store.cam||0,snd:store.snd!==false,craft:store.craft==='heli'?'heli':'plane'};
 
 /* ---------- scene ---------- */
 const view=$('#view');
@@ -219,6 +237,35 @@ const parts={};{
  parts.blades=box(.045,.48,.012,D,0,0,0,parts.prop);
  parts.disc=new THREE.Mesh(new THREE.CircleGeometry(.24,24),new THREE.MeshBasicMaterial({color:'#333',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));parts.prop.add(parts.disc);
 }
+/* ---------- 3D helicopter (local +Z nose) ---------- */
+const heli=new THREE.Group();scene.add(heli);
+const hp={};{
+ const W=lam('#f5f4f0',{flatShading:true}),O=lam('#ff6a1a',{flatShading:true}),D=lam('#1c1e22',{flatShading:true}),M=lam('#8d939b',{flatShading:true}),G=lam('#30343a');
+ const add=(g,m,x,y,z,sx,sy,sz,par=heli)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);par.add(o);return o};
+ const BX=new THREE.BoxGeometry(1,1,1),SP=new THREE.SphereGeometry(1,16,10),CY=new THREE.CylinderGeometry(1,1,1,10);
+ add(SP,W,0,.03,.1,.12,.13,.3);add(SP,O,0,.0,.2,.125,.115,.2);add(SP,D,0,.0,.34,.085,.075,.07);
+ add(BX,O,0,.11,.02,.02,.02,.3);
+ add(BX,D,0,.06,-.13,.09,.15,.24);add(CY,M,0,.07,-.1,.045,.12,.045);add(BX,G,.05,.03,-.12,.03,.07,.14);
+ add(CY,M,0,.22,-.08,.012,.22,.012);add(BX,D,0,.31,-.08,.07,.03,.035);
+ const boom=add(CY,D,0,.11,-.62,.018,.8,.018);boom.rotation.x=Math.PI/2;
+ add(BX,D,0,.11,-.78,.15,.006,.05);
+ add(BX,O,0,.05,-1.02,.008,.2,.09);add(BX,D,0,.11,-.98,.03,.05,.05);
+ [1,-1].forEach(s=>{add(BX,W,s*.13,-.27,.03,.014,.014,.56);
+  [.17,-.12].forEach(z=>{const st=add(BX,W,s*.09,-.18,z,.012,.2,.014);st.rotation.z=s*.45})});
+ hp.rot=new THREE.Group();hp.rot.position.set(0,.33,-.08);heli.add(hp.rot);
+ hp.spin=new THREE.Group();hp.rot.add(hp.spin);
+ hp.blades=new THREE.Group();hp.spin.add(hp.blades);
+ add(BX,D,0,0,0,1.5,.01,.055,hp.blades);add(BX,O,.68,.001,0,.14,.011,.056,hp.blades);add(BX,W,-.68,.001,0,.14,.011,.056,hp.blades);
+ hp.disc=new THREE.Mesh(new THREE.CircleGeometry(.76,40),new THREE.MeshBasicMaterial({color:'#222',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));hp.disc.rotation.x=-Math.PI/2;hp.rot.add(hp.disc);
+ hp.tail=new THREE.Group();hp.tail.position.set(.035,.13,-1.0);heli.add(hp.tail);
+ add(BX,D,0,0,0,.006,.24,.03,hp.tail);
+ hp.tdisc=new THREE.Mesh(new THREE.CircleGeometry(.12,20),new THREE.MeshBasicMaterial({color:'#222',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));hp.tdisc.rotation.y=Math.PI/2;hp.tail.add(hp.tdisc);
+}
+const PAD=new V(0,0,27);{ // helipad
+ const ring=new THREE.Mesh(new THREE.RingGeometry(2.1,2.35,40),lam('#f2f2ee'));ring.rotation.x=-Math.PI/2;ring.position.set(PAD.x,.06,PAD.z);scene.add(ring);
+ flat(5.4,5.4,lam('#8f9295'),PAD.x,PAD.z,.04);const wm=lam('#f2f2ee');
+ flat(.3,1.8,wm,PAD.x-.55,PAD.z,.07);flat(.3,1.8,wm,PAD.x+.55,PAD.z,.07);flat(1.1,.3,wm,PAD.x,PAD.z,.07);
+}
 const shadow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;scene.add(m);return m})();
 
@@ -237,15 +284,20 @@ function updParticles(dt){for(let i=0;i<NP;i++){if(pL[i]<=0){pA[i]=0;continue}pL
 /* ---------- flight model ---------- */
 const GH=.298,REST=.175;
 const S={pos:new V(),vel:new V(),q:new Q(),w:new V(),ground:true,crash:0,air:0};
-const I={thr:0,ele:0,ail:0,rud:0};
+const I={thr:0,col:0,ele:0,ail:0,rud:0};
 const F=new V(),U=new V(),R=new V(),acc=new V(),air=new V(),vp=new V(),ld=new V(),tv=new V(),dq=new Q(),eu=new THREE.Euler();
-const PTS=[[.2,-.35,.27],[-.2,-.35,.27],[0,-.161,-.8],[.9,-.02,.18],[-.9,-.02,.18],[0,0,.86],[0,.38,-.8],[0,.2,.22]].map(a=>new V(...a));
+const CR={plane:{gear:3,gh:GH,pts:[[.2,-.35,.27],[-.2,-.35,.27],[0,-.161,-.8],[.9,-.02,.18],[-.9,-.02,.18],[0,0,.86],[0,.38,-.8],[0,.2,.22]]},
+ heli:{gear:4,gh:.284,pts:[[.13,-.284,.3],[-.13,-.284,.3],[.13,-.284,-.24],[-.13,-.284,-.24],[.76,.33,-.08],[-.76,.33,-.08],[0,.33,.68],[0,.33,-.84],[0,.0,.4],[0,-.06,-1.05],[0,.36,-.08]]}};
+Object.values(CR).forEach(c=>c.pts=c.pts.map(a=>new V(...a)));
+const craft=()=>CR[cfg.craft],body=()=>cfg.craft==='heli'?heli:plane;
 const axes=()=>{F.set(0,0,1).applyQuaternion(S.q);U.set(0,1,0).applyQuaternion(S.q);R.crossVectors(F,U)};
 const cl=a=>{const A=Math.abs(a),k=ss(.22,.4,A);return a*(1-k)+.22*Math.sin(2*a)*k};
-function lowest(){let lo=1e9,id=-1;PTS.forEach((p,i)=>{const y=tv.copy(p).applyQuaternion(S.q).y;if(y<lo){lo=y;id=i}});return[S.pos.y+lo,id]}
-function levelOnGround(){axes();const yaw=Math.atan2(F.x,F.z),pit=clamp(Math.asin(clamp(F.y,-1,1)),-.05,REST);S.q.setFromEuler(eu.set(-pit,yaw,0,'YXZ'));S.w.x=0;S.w.y=Math.min(S.w.y,0)}
-function reset(){S.pos.set(-60,GH,14);S.vel.set(0,0,0);S.w.set(0,0,0);S.q.setFromEuler(eu.set(-REST,Math.PI/2,0,'YXZ'));S.ground=true;S.crash=0;S.air=0;plane.visible=true;
- setChan('thr',1);setChan('ail',0);setChan('ele',0);setChan('rud',0);newWind();Object.keys(T).forEach(k=>T[k]=0);look.copy(S.pos)}
+function lowest(){let lo=1e9,id=-1;craft().pts.forEach((p,i)=>{const y=tv.copy(p).applyQuaternion(S.q).y;if(y<lo){lo=y;id=i}});return[S.pos.y+lo,id]}
+function levelOnGround(){axes();const yaw=Math.atan2(F.x,F.z),pit=cfg.craft==='heli'?0:clamp(Math.asin(clamp(F.y,-1,1)),-.05,REST);S.q.setFromEuler(eu.set(-pit,yaw,0,'YXZ'));S.w.x=0;S.w.y=Math.min(S.w.y,0)}
+function reset(){const h=cfg.craft==='heli';S.vel.set(0,0,0);S.w.set(0,0,0);S.ground=true;S.crash=0;S.air=0;S.rpm=0;
+ if(h)S.pos.set(PAD.x,CR.heli.gh,PAD.z);else S.pos.set(-60,GH,14);S.q.setFromEuler(eu.set(h?0:-REST,Math.PI/2,0,'YXZ'));
+ plane.visible=!h;heli.visible=h;
+ setChan('thr',h?0:1);setChan('ail',0);setChan('ele',0);setChan('rud',0);newWind();Object.keys(T).forEach(k=>T[k]=0);look.copy(S.pos)}
 function step(dt){
  axes();air.copy(S.vel).sub(WIND);const sp=air.length(),vf=air.dot(F),vu=air.dot(U),vr=air.dot(R);
  const alpha=Math.atan2(-vu,vf),beta=Math.atan2(vr,vf);
@@ -275,15 +327,53 @@ function step(dt){
  }else if(lo>.06)S.ground=false;
  if(!S.ground)S.air+=dt;else if(Math.hypot(S.vel.x,S.vel.z)<1)S.air=0;
 }
-function crash(){S.crash=3;plane.visible=false;const v=new V();for(let i=0;i<60;i++){v.set(rnd()-.5,rnd()*1.2,rnd()-.5).multiplyScalar(4);emit(S.pos,v,3+rnd()*2,1+rnd()*1.5,1)}
+function stepHeli(dt){
+ axes();air.copy(S.vel).sub(WIND);const sp=air.length();
+ S.rpm=Math.min(1,S.rpm+dt*($('#intro').hidden?.35:0));
+ const r2=S.rpm*S.rpm,ge=1+.12*clamp(1-(S.pos.y-.28)/1.5,0,1)*Math.max(U.y,0);
+ acc.set(0,-9.81,0).addScaledVector(U,I.col*23*r2*ge).addScaledVector(air,-(.3+.022*sp));
+ acc.addScaledVector(U,-air.dot(U)*.9*S.rpm);
+ const rt=cfg.high?{r:7,p:7,y:6}:{r:3.2,p:3.2,y:3.2};
+ let pt=I.ail*rt.r*S.rpm,qt=I.ele*rt.p*S.rpm,yt=-I.rud*rt.y*S.rpm;
+ if(S.ground)pt=qt=0;
+ const k=Math.min(1,dt*12);S.w.x+=(pt-S.w.x)*k;S.w.y+=(qt-S.w.y)*k;S.w.z+=(yt-S.w.z)*k;
+ tv.set(-S.w.y,S.w.z,S.w.x);const ang=tv.length()*dt;if(ang>1e-6){dq.setFromAxisAngle(tv.normalize(),ang);S.q.multiply(dq).normalize()}
+ S.vel.addScaledVector(acc,dt);
+ if(S.ground){const f=Math.min(1,dt*8);S.vel.x*=1-f;S.vel.z*=1-f}
+ S.pos.addScaledVector(S.vel,dt);
+ let [lo,id]=lowest();
+ if(lo<0){
+  if(!S.ground){if(id>3||S.vel.y<-4||U.y<.82||Math.hypot(S.vel.x,S.vel.z)>5)return crash();S.ground=true;if(S.air>3)landed()}
+  S.pos.y-=lo;if(S.vel.y<0)S.vel.y=0;levelOnGround();[lo]=lowest();S.pos.y-=Math.min(lo,0);
+ }else if(lo>.04)S.ground=false;
+ if(!S.ground)S.air+=dt;else if(Math.hypot(S.vel.x,S.vel.z)<1)S.air=0;
+}
+function crash(){S.crash=3;body().visible=false;const v=new V();for(let i=0;i<60;i++){v.set(rnd()-.5,rnd()*1.2,rnd()-.5).multiplyScalar(4);emit(S.pos,v,3+rnd()*2,1+rnd()*1.5,1)}
  toast('ตกแล้ว!','รีเซ็ตอัตโนมัติใน 3 วินาที · กด R เพื่อเริ่มใหม่ทันที');boom()}
 
 /* ---------- tricks & score ---------- */
 const T={roll:0,loop:0,ke:0,keA:0,inv:0,invA:0,hov:0,hovA:0,lp:0};let score=0,best=store.best||0;
 function award(t,sub,pts){score+=pts;if(score>best){best=score;store.best=best;save()}toast(t,sub+' · +'+pts)}
-function landed(){const vy=Math.abs(S.vel.y),onRw=Math.abs(S.pos.z-14)<5&&Math.abs(S.pos.x)<100;
+function landed(){const vy=Math.abs(S.vel.y);
+ if(cfg.craft==='heli'){const onP=Math.hypot(S.pos.x-PAD.x,S.pos.z-PAD.z)<1.6;award(vy<.8?'แตะพื้นนุ่มกริบ':'ลงจอดได้',onP?'บนแป้น H':'นอกแป้น',Math.round((vy<.8?120:70)*(onP?2:1)));return}
+ const onRw=Math.abs(S.pos.z-14)<5&&Math.abs(S.pos.x)<100;
  const p=Math.round((vy<1?150:vy<2?100:60)*(onRw?1.5:1));award(vy<1?'ลงจอดนุ่มกริบ':'ลงจอดได้',onRw?'บนรันเวย์':'นอกรันเวย์',p)}
-function tricks(dt){if(S.ground||S.crash){T.roll=T.loop=T.ke=T.inv=T.hov=0;return}
+T.pir=0;
+function tricksHeli(dt){if(S.ground||S.crash){T.roll=T.loop=T.ke=T.inv=T.hov=T.pir=0;return}
+ axes();const alt=S.pos.y,hs=Math.hypot(S.vel.x,S.vel.z),vy=Math.abs(S.vel.y);
+ T.roll+=S.w.x*dt;if(Math.abs(S.w.x)<.8)T.roll*=1-dt*1.2;
+ if(Math.abs(T.roll)>6.283&&alt>2){T.roll=0;award('โรล!','ROLL 360°',100)}
+ T.loop+=S.w.y*dt;if(Math.abs(S.w.y)<.8)T.loop*=1-dt*1.2;
+ if(Math.abs(T.loop)>6.283&&alt>2){T.loop=0;award(S.w.y>0?'แบ็กฟลิป!':'ฟรอนต์ฟลิป!','FLIP 360°',120)}
+ T.pir+=S.w.z*dt;if(Math.abs(S.w.z)<.8)T.pir*=1-dt*1.2;
+ if(Math.abs(T.pir)>6.283&&alt>1){T.pir=0;award('พิรูเอ็ต',S.w.z>0?'หมุนทวนเข็ม':'หมุนตามเข็ม',80)}
+ const hov=U.y>.92&&hs<1.5&&vy<1&&alt>1.2;T.hov=hov?T.hov+dt:0;
+ if(T.hov>5){T.hov=0;award('ฮอฟเวอร์นิ่ง','ค้างกลางอากาศ 5 วินาที',100)}
+ const ih=U.y<-.85&&hs<2.5&&vy<1.5&&alt>2;T.inv=ih?T.inv+dt:0;
+ if(T.inv>3){T.inv=0;award('ฮอฟเวอร์กลับหัว!','INVERTED HOVER 3 วินาที',250)}
+ const iff=U.y<-.85&&hs>6&&alt>2;T.ke=iff?T.ke+dt:0;
+ if(T.ke>4){T.ke=0;award('บินกลับหัว','INVERTED 4 วินาที',120)}}
+function tricks(dt){if(cfg.craft==='heli')return tricksHeli(dt);if(S.ground||S.crash){T.roll=T.loop=T.ke=T.inv=T.hov=0;return}
  axes();const alt=S.pos.y,sp=S.vel.length(),hs=Math.hypot(S.vel.x,S.vel.z);
  T.roll+=S.w.x*dt;if(Math.abs(S.w.x)<.6)T.roll*=1-dt*1.2;
  if(Math.abs(T.roll)>6.283){T.roll=0;award('ม้วนตัวครบรอบ','AXIAL ROLL',100)}
@@ -309,8 +399,13 @@ Object.entries(pads).forEach(([id,P])=>{const el=P.el;let sx,sy,ox,oy;
  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.drag=true;el.classList.add('act');sx=e.clientX;sy=e.clientY;ox=P.x;oy=P.y;e.preventDefault()});
  el.addEventListener('pointermove',e=>{if(!P.drag)return;const h=el.clientWidth*.38;P.x=clamp(ox+(e.clientX-sx)/h,-1,1);P.y=clamp(oy+(e.clientY-sy)/h,-1,1)});
  const up=()=>{P.drag=false;el.classList.remove('act')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
-function labels(){const m=cfg.mode===2;$('#labL').innerHTML=m?'<b>สติ๊กซ้าย</b>คันเร่ง / รัดเดอร์':'<b>สติ๊กซ้าย</b>เอเลเวเตอร์ / รัดเดอร์';
- $('#labR').innerHTML=m?'<b>สติ๊กขวา</b>เอเลเวเตอร์ / ไอเลอรอน':'<b>สติ๊กขวา</b>คันเร่ง / ไอเลอรอน';
+function labels(){const m=cfg.mode===2,h=cfg.craft==='heli',tn=h?'คอลเลคทีฟ':'คันเร่ง',en=h?'ไซคลิกหน้า-หลัง':'เอเลเวเตอร์',an=h?'ไซคลิกซ้าย-ขวา':'ไอเลอรอน',rn=h?'หาง':'รัดเดอร์';
+ $('#labL').innerHTML=m?`<b>สติ๊กซ้าย</b>${tn} / ${rn}`:`<b>สติ๊กซ้าย</b>${en} / ${rn}`;
+ $('#labR').innerHTML=m?`<b>สติ๊กขวา</b>${en} / ${an}`:`<b>สติ๊กขวา</b>${tn} / ${an}`;
+ document.querySelectorAll('.g1').forEach(g=>{g.style.top=h?'33%':'29%';g.firstChild.textContent=h?'hover':'cruise'});
+ document.querySelectorAll('.g2').forEach(g=>{g.style.top=h?'67%':'57%';g.firstChild.textContent=h?'inverted':'approach'});
+ $('#hpHeli').hidden=!h;$('#hpPlane').hidden=h;$('#bCraft').textContent=h?'เครื่อง: ฮอ 3D':'เครื่อง: เครื่องบิน';
+ document.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cfg.craft));
  pads.L.el.classList.toggle('thr',m);pads.R.el.classList.toggle('thr',!m);$('#bMode').textContent='MODE '+cfg.mode}
 const keys={};
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter'))return;keys[e.code]=true;
@@ -323,13 +418,18 @@ function readInputs(dt){const kc={ail:kv('ArrowRight','ArrowLeft'),ele:kv('Arrow
   if(gp){const g=c==='rud'?dz(gp.axes[0]):c==='ail'?dz(gp.axes[2]||0):dz(gp.axes[3]||0);if(g){setChan(c,g);continue}}
   const v=getChan(c);setChan(c,v+clamp(t-v,-dt*6,dt*6))}
  const[tp]=MAP().thr;if(!pads[tp].drag){let d=kv('KeyS','KeyW');if(gp)d+=dz(gp.axes[1]);if(d)setChan('thr',getChan('thr')+d*dt*.9)}
- const e=x=>x*.65+x*x*x*.35;I.thr=(1-getChan('thr'))/2;I.ele=e(getChan('ele'));I.ail=e(getChan('ail'));I.rud=getChan('rud')}
+ const e=x=>x*.65+x*x*x*.35;I.thr=(1-getChan('thr'))/2;I.col=-getChan('thr');I.ele=e(getChan('ele'));I.ail=e(getChan('ail'));I.rud=getChan('rud')}
 function drawPads(){for(const P of Object.values(pads)){const w=P.el.clientWidth,kx=P.x*w*.38,ky=P.y*w*.38,k=P.el.querySelector('.knob'),s=P.el.querySelector('.stem');
  k.style.transform=`translate(calc(-50% + ${kx}px),calc(-50% + ${ky}px))`;s.style.width=Math.hypot(kx,ky)+'px';s.style.transform=`rotate(${Math.atan2(ky,kx)}rad)`;
  P.el.classList.toggle('act',P.drag||Math.hypot(P.x,isThrAxis(P===pads.L?'L':'R','y')?0:P.y)>.05)}}
-function tele(){const pct=v=>Math.round(Math.abs(v)*100);
- $('#tT').textContent=`คันเร่ง ${pct(I.thr)}%`;$('#bT').style.width=I.thr*100+'%';
+function tele(){const pct=v=>Math.round(Math.abs(v)*100),h=cfg.craft==='heli';
  const bi=(id,v)=>{const b=$(id);b.style.left=(v<0?50+v*50:50)+'%';b.style.width=Math.abs(v)*50+'%'};
+ $('#bT').parentNode.classList.toggle('c',h);
+ if(h){$('#tT').textContent=`คอลเลคทีฟ ${I.col>=0?'+':'−'}${pct(I.col)}% · รอบ ${pct(S.rpm)}%`;bi('#bT',I.col);
+  $('#tE').textContent=`ไซคลิก${I.ele>=0?'หลัง':'หน้า'} ${pct(I.ele)}%`;bi('#bE',I.ele);
+  $('#tA').textContent=`ไซคลิก${I.ail>=0?'ขวา':'ซ้าย'} ${pct(I.ail)}%`;bi('#bA',I.ail);
+  $('#tR').textContent=`หาง${I.rud>=0?'ขวา':'ซ้าย'} ${pct(I.rud)}%`;bi('#bR',I.rud);return}
+ $('#tT').textContent=`คันเร่ง ${pct(I.thr)}%`;$('#bT').style.left=0;$('#bT').style.width=I.thr*100+'%';
  $('#tE').textContent=`เอเลเวเตอร์ ${I.ele>=0?'ขึ้น':'ลง'} ${pct(I.ele)}%`;bi('#bE',I.ele);
  $('#tA').textContent=`ไอเลอรอน ${I.ail>=0?'ขวา':'ซ้าย'} ${pct(I.ail)}%`;bi('#bA',I.ail);
  $('#tR').textContent=`รัดเดอร์ ${I.rud>=0?'ขวา':'ซ้าย'} ${pct(I.rud)}%`;bi('#bR',I.rud)}
@@ -338,11 +438,14 @@ function tele(){const pct=v=>Math.round(Math.abs(v)*100);
 const CAMS=['นักบิน','นักบิน (มุมกว้าง)','ไล่หลัง'];
 function syncBtns(){$('#bSmoke').classList.toggle('on',cfg.smoke);$('#bRate').textContent='เรท: '+(cfg.high?'สูง (3D)':'ต่ำ');$('#bRate').classList.toggle('on',cfg.high);
  $('#bCam').textContent='กล้อง: '+CAMS[cfg.cam];$('#bSnd').classList.toggle('on',cfg.snd);$('#bSnd').textContent=cfg.snd?'เสียง: เปิด':'เสียง: ปิด';
- Object.assign(store,{mode:cfg.mode,high:cfg.high,smoke:cfg.smoke,cam:cfg.cam,snd:cfg.snd});save()}
+ Object.assign(store,{craft:cfg.craft,mode:cfg.mode,high:cfg.high,smoke:cfg.smoke,cam:cfg.cam,snd:cfg.snd});save()}
 function toggleSmoke(){cfg.smoke=!cfg.smoke;syncBtns()}
 function cycleCam(){cfg.cam=(cfg.cam+1)%3;syncBtns()}
 $('#bMode').onclick=()=>{const t=getChan('thr'),e=getChan('ele');cfg.mode=cfg.mode===2?1:2;setChan('thr',t);setChan('ele',e);
  const o=MAP().thr[0]==='L'?'R':'L';pads[o].y=0;labels();syncBtns()};
+function setCraft(c){cfg.craft=c;labels();syncBtns();reset();score=0}
+$('#bCraft').onclick=()=>setCraft(cfg.craft==='heli'?'plane':'heli');
+document.querySelectorAll('.pk').forEach(b=>b.onclick=()=>setCraft(b.dataset.c));
 $('#bSmoke').onclick=toggleSmoke;$('#bRate').onclick=()=>{cfg.high=!cfg.high;syncBtns()};$('#bCam').onclick=cycleCam;
 $('#bSnd').onclick=()=>{cfg.snd=!cfg.snd;syncBtns()};$('#bReset').onclick=reset;
 $('#helpBtn').onclick=()=>{$('#intro').hidden=false;$('#go').textContent='บินต่อ';$('#go').focus()};
@@ -353,25 +456,27 @@ let ac,o1,o2,gn,lp;
 function initAudio(){if(ac){ac.resume&&ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();
  o1=ac.createOscillator();o2=ac.createOscillator();o1.type='sawtooth';o2.type='square';lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;gn=ac.createGain();gn.gain.value=0;
  o1.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(ac.destination);o1.start();o2.start()}catch(e){ac=null}}
-function sound(dist){if(!ac)return;const on=cfg.snd&&!S.crash&&$('#intro').hidden,f=60+I.thr*190+S.vel.length()*1.6,t=ac.currentTime;
- o1.frequency.setTargetAtTime(f,t,.08);o2.frequency.setTargetAtTime(f*.5,t,.08);gn.gain.setTargetAtTime(on?(.012+I.thr*.06)/(1+dist/50):0,t,.1)}
+function sound(dist){if(!ac)return;const h=cfg.craft==='heli',on=cfg.snd&&!S.crash&&$('#intro').hidden&&(!h||S.rpm>.02),f=h?35+S.rpm*95+Math.abs(I.col)*30:60+I.thr*190+S.vel.length()*1.6,t=ac.currentTime;
+ o1.frequency.setTargetAtTime(f,t,.08);o2.frequency.setTargetAtTime(f*.5,t,.08);gn.gain.setTargetAtTime(on?(h?.015+S.rpm*.035+Math.abs(I.col)*.03:.012+I.thr*.06)/(1+dist/50):0,t,.1)}
 function boom(){if(!ac||!cfg.snd)return;const b=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
  const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.35;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()}
 
 /* ---------- loop ---------- */
 const look=new V(),camChase=new V(),tail=new V(),hSp=$('#hSp'),hAl=$('#hAl'),hDi=$('#hDi'),hSc=$('#hSc'),warn=$('#warn');
-let last=performance.now(),acc2=0,smokeT=0,propA=0,fov=55,hudT=0;
+let rotA=0,last=performance.now(),acc2=0,smokeT=0,propA=0,fov=55,hudT=0;
 const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pmat.uniforms.uH.value=h*renderer.getPixelRatio()});ro.observe(view);
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  readInputs(dt);
  if(S.crash){S.crash-=dt;if(S.crash<=0)reset()}
- else{acc2+=dt;while(acc2>=1/120){step(1/120);acc2-=1/120;if(S.crash)break}}
+ else{const st=cfg.craft==='heli'?stepHeli:step;acc2+=dt;while(acc2>=1/120){st(1/120);acc2-=1/120;if(S.crash)break}}
  tricks(dt);axes();
- plane.position.copy(S.pos);plane.quaternion.copy(S.q);
+ const bd=body();bd.position.copy(S.pos);bd.quaternion.copy(S.q);
  parts.aL.rotation.x=-I.ail*.45;parts.aR.rotation.x=I.ail*.45;parts.el.rotation.x=I.ele*.5;parts.ru.rotation.y=I.rud*.5;
  propA+=(I.thr*90+(S.crash?0:4))*dt;parts.prop.rotation.z=propA;parts.blades.visible=I.thr<.2;parts.disc.material.opacity=I.thr<.2?0:.12+I.thr*.15;
- shadow.position.set(S.pos.x,.06,S.pos.z);const sh=1.6+S.pos.y*.05;shadow.scale.set(sh,sh,1);shadow.material.opacity=plane.visible?clamp(1-S.pos.y/40,0,1):0;
- if(cfg.smoke&&!S.crash&&!S.ground&&I.thr>.02){smokeT+=dt;while(smokeT>.012){smokeT-=.012;tail.set(0,0,-.85).applyQuaternion(S.q).add(S.pos);emit(tail,ld.copy(S.vel).multiplyScalar(.15).add(new V(0,.3,0)),5.5,.35,0)}}
+ rotA+=S.rpm*45*dt;hp.spin.rotation.y=rotA;hp.tail.rotation.x=rotA*4.5;hp.blades.visible=S.rpm<.25;hp.disc.material.opacity=S.rpm<.25?0:.08+S.rpm*.14;hp.tdisc.material.opacity=S.rpm<.25?0:.25;
+ hp.rot.rotation.x=I.ele*.08;hp.rot.rotation.z=-I.ail*.08;
+ shadow.position.set(S.pos.x,.06,S.pos.z);const sh=1.6+S.pos.y*.05;shadow.scale.set(sh,sh,1);shadow.material.opacity=bd.visible?clamp(1-S.pos.y/40,0,1):0;
+ const hh=cfg.craft==='heli';if(cfg.smoke&&!S.crash&&!S.ground&&(hh?S.rpm>.5&&S.vel.length()>4:I.thr>.02)){smokeT+=dt;while(smokeT>.012){smokeT-=.012;tail.set(0,hh?.1:0,hh?-1:-.85).applyQuaternion(S.q).add(S.pos);emit(tail,ld.copy(S.vel).multiplyScalar(.15).add(new V(0,.3,0)),5.5,.35,0)}}
  updParticles(dt);
  sock.rotation.y=-windA+Math.sin(now*.0021)*.12;sock.rotation.z=-(1-clamp(windS/4,0,1))*1.1+Math.sin(now*.0047)*.05;
  const dist=S.pos.distanceTo(PILOT);
@@ -380,7 +485,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  else{const fh=tv.set(F.x,0,F.z);if(fh.lengthSq()<.01)fh.set(1,0,0);fh.normalize();camChase.copy(S.pos).addScaledVector(fh,-7).add(new V(0,2.2,0));camChase.y=Math.max(camChase.y,1);
   cam.position.lerp(camChase,1-Math.exp(-dt*3.5));look.lerp(S.pos,1-Math.exp(-dt*10));cam.lookAt(look);fov+=(60-fov)*(1-Math.exp(-dt*3))}
  cam.fov=fov;cam.updateProjectionMatrix();sky.position.copy(cam.position);
- hudT-=dt;if(hudT<=0){hudT=.1;hSp.textContent=Math.round(S.vel.length()*3.6);hAl.textContent=Math.max(0,S.pos.y-GH).toFixed(S.pos.y<10?1:0);hDi.textContent=Math.round(Math.hypot(S.pos.x,S.pos.z));hSc.textContent=score+(best>score?' / '+best:'');tele()}
+ hudT-=dt;if(hudT<=0){hudT=.1;hSp.textContent=Math.round(S.vel.length()*3.6);hAl.textContent=Math.max(0,S.pos.y-craft().gh).toFixed(S.pos.y<10?1:0);hDi.textContent=Math.round(Math.hypot(S.pos.x,S.pos.z));hSc.textContent=score+(best>score?' / '+best:'');tele()}
  const far=Math.hypot(S.pos.x,S.pos.z);warn.style.display=far>450?'block':'none';if(far>900&&!S.crash)reset();
  if(tT>0){tT-=dt;if(tT<=0)toastEl.classList.remove('on')}
  drawPads();sound(dist);
